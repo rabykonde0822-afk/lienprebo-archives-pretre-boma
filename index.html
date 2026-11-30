@@ -309,6 +309,62 @@ body.has-banner .fab{bottom:96px}
 .bank-row .cur{background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:6px;min-width:46px;text-align:center}
 .bank-row .acc{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;color:var(--accent);letter-spacing:1px;flex:1}
 @media (max-width:480px){.bank-row{flex-wrap:wrap}.bank-row .acc{font-size:20px}}
+/* ===== animations ===== */
+.view.v-enter{animation:viewIn .45s ease-out both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* héros */
+.hero h1,.hero .kicker,.hero .lead,.hero .cta{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .kicker{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.3s}.hero .cta{animation-delay:.45s}
+@keyframes heroUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .arch{animation:archIn 1.1s cubic-bezier(.2,.7,.2,1) .2s both, halo 4.5s ease-in-out 1.4s infinite}
+@keyframes archIn{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes halo{0%,100%{box-shadow:0 0 0 8px rgba(201,161,74,.18),0 24px 50px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 14px rgba(201,161,74,.30),0 0 46px rgba(243,217,142,.35),0 24px 50px rgba(0,0,0,.35)}}
+.arch img{transition:transform 6s ease}
+.arch:hover img{transform:scale(1.06)}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70%;height:180%;background:conic-gradient(from 200deg at 70% 0%, transparent 0 40deg, rgba(243,217,142,.10) 48deg, transparent 58deg, rgba(243,217,142,.07) 70deg, transparent 82deg);pointer-events:none;animation:rays 12s ease-in-out infinite alternate;z-index:0}
+@keyframes rays{from{transform:rotate(-4deg);opacity:.7}to{transform:rotate(4deg);opacity:1}}
+/* vitrail : reflet de lumière */
+.vitrail{position:relative;overflow:hidden}
+.vitrail::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:25%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-30%}100%{left:130%}}
+/* cartes : reflet doré au survol */
+.card{overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(243,217,142,.28),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+.card:hover::before{left:130%}
+.card:hover{box-shadow:0 2px 4px rgba(42,36,32,.06),0 14px 30px rgba(42,36,32,.12)}
+.feature{transition:transform .25s ease, box-shadow .25s ease}
+.feature:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(42,36,32,.12)}
+.feature .ic{transition:transform .4s ease}
+.feature:hover .ic{transform:rotate(-6deg) scale(1.08)}
+/* boutons */
+.btn{transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.gold{background-size:200% 100%;background-image:linear-gradient(110deg,#e0b84f 0%,#c9a14a 45%,#f0d27a 50%,#c9a14a 55%,#c9a14a 100%);animation:goldShine 5s linear infinite}
+@keyframes goldShine{0%{background-position:100% 0}60%,100%{background-position:-100% 0}}
+.don-link,.don-mobile{position:relative}
+.menu a.don-link::after,.don-mobile::after{content:"";position:absolute;inset:-3px;border-radius:10px;border:2px solid rgba(243,217,142,.7);animation:pulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+/* croix de l'en-tête */
+.logo .mark{animation:markGlow 3.5s ease-in-out infinite}
+@keyframes markGlow{0%,100%{box-shadow:0 0 0 0 rgba(243,217,142,0)}50%{box-shadow:0 0 14px 2px rgba(243,217,142,.45)}}
+/* chiffres */
+.bar .fi{transform-origin:left;animation:barGrow 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.stat b,.kv b{transition:color .3s}
+/* ornements */
+.orn::before,.orn::after{transform-origin:center;animation:ornGrow 1.2s ease-out both}
+@keyframes ornGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fab{animation:fabIn .6s cubic-bezier(.2,.7,.2,1) 1s both}
+@keyframes fabIn{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+.verse q{display:inline-block;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.85}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{.reveal{opacity:1!important;transform:none!important}}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
@@ -850,10 +906,10 @@ footer.foot a{color:var(--gold-l)}
   function renderAll(){
     const ALL = list(), L = ALL.filter(p=>p.statut!=="seminariste");
     const n = s => L.filter(p=>p.statut===s).length;
-    $$("[data-stat=total]").forEach(e=>e.textContent=L.length);
-    $$("[data-stat=actif]").forEach(e=>e.textContent=n("actif"));
-    $$("[data-stat=retraite]").forEach(e=>e.textContent=n("retraite"));
-    $$("[data-stat=decede]").forEach(e=>e.textContent=n("decede"));
+    $$("[data-stat=total]").forEach(e=>countUp(e, L.length));
+    $$("[data-stat=actif]").forEach(e=>countUp(e, n("actif")));
+    $$("[data-stat=retraite]").forEach(e=>countUp(e, n("retraite")));
+    $$("[data-stat=decede]").forEach(e=>countUp(e, n("decede")));
     $$(".admin-only").forEach(e=>e.classList.toggle("hidden", !state.admin));
 
     // récents
@@ -878,8 +934,36 @@ footer.foot a{color:var(--gold-l)}
     renderAnnuaire(L, ALL); renderNominations(L); renderDocuments(); renderVocations(ALL); renderMapIfVisible();
     renderAdminBar();
     if(state.view==="fiche") renderFiche(state.ficheId);
+    requestAnimationFrame(()=>animateIn());
   }
 
+
+
+  /* ---------- animations ---------- */
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = ("IntersectionObserver" in window && !reduceMotion) ? new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {rootMargin:"0px 0px -8% 0px", threshold:.08}) : null;
+  function animateIn(root){
+    if(!io) return;
+    const quick = document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+    const els = (root||document).querySelectorAll(".view:not(.hidden) .card, .view:not(.hidden) .feature, .view:not(.hidden) .stat, .view:not(.hidden) .mo, .view:not(.hidden) .chartbox, .view:not(.hidden) .ev, .view:not(.hidden) details.par, .view:not(.hidden) .ph, .view:not(.hidden) .doc, .view:not(.hidden) .nom-year, .view:not(.hidden) .prose, .view:not(.hidden) .don-card, .view:not(.hidden) .detail, .view:not(.hidden) .annuaire, .view:not(.hidden) .orn");
+    let i = 0;
+    els.forEach(el => {
+      if(el.dataset.anim) return; el.dataset.anim = "1";
+      const r = el.getBoundingClientRect();
+      if(r.top < innerHeight && r.bottom > 0){ if(quick) return; el.classList.add("reveal"); el.style.transitionDelay = (Math.min(i++,8)*70)+"ms"; requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("in"))); }
+      else { el.classList.add("reveal"); io.observe(el); }
+    });
+  }
+  const shown = new WeakMap();
+  function countUp(el, to){
+    to = +to || 0; const from = shown.has(el) ? shown.get(el) : 0; shown.set(el, to);
+    if(reduceMotion || from===to){ el.textContent = to; return; }
+    const t0 = performance.now(), d = 900;
+    const step = now => { const k = Math.min(1,(now-t0)/d), e = 1-Math.pow(1-k,3); el.textContent = Math.round(from+(to-from)*e); if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
 
   /* ---------- annuaire ---------- */
   function renderAnnuaire(L, ALL){
@@ -1326,7 +1410,7 @@ self.addEventListener("fetch", e => {
     state.view = view;
     $("#fab").classList.toggle("hidden", view==="suggestions");
     $$(".view").forEach(e=>e.classList.add("hidden"));
-    $("#v-"+view).classList.remove("hidden");
+    const vEl = $("#v-"+view); vEl.classList.remove("hidden"); vEl.classList.remove("v-enter"); void vEl.offsetWidth; vEl.classList.add("v-enter");
     $$("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===(view==="fiche"?"pretres":view)));
     $("#more-btn").classList.toggle("on", ["annuaire","nominations","documents","vocations","histoire","a-propos","suggestions"].includes(view));
     if(view==="fiche") renderFiche(state.ficheId);
@@ -1334,6 +1418,7 @@ self.addEventListener("fetch", e => {
     window.scrollTo(0,0);
     if(view==="paroisses") renderMapIfVisible();
     countVisit();
+    requestAnimationFrame(()=>animateIn());
   }
   window.addEventListener("hashchange", route);
 
