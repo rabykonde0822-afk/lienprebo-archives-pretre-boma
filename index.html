@@ -180,6 +180,65 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)!im
 .fab:hover{background:linear-gradient(180deg,#7a1f2b,#5e1520)}
 @media (max-width:820px){.fab span{display:none}.fab{padding:11px 13px;font-size:18px}}
 @media print{.fab{display:none!important}}
+/* menu plus */
+.more{position:relative}
+.more-btn{background:none;border:none;color:#f6e9d6;padding:8px 12px;border-radius:8px;font-size:14.5px;font-weight:500}
+.more-btn:hover,.more.open .more-btn{background:rgba(255,255,255,.08)}
+.more-panel{display:none;position:absolute;right:0;top:44px;background:#5e1520;border:1px solid var(--gold);border-radius:10px;padding:6px;min-width:190px;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:40}
+.more.open .more-panel{display:flex}
+/* ce mois-ci */
+.mois{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mo{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+.mo.dec{border-left-color:var(--violet)}
+.mo .ic2{font-size:24px;flex:none}
+.mo .t{font-weight:600}
+.mo .d{color:var(--muted);font-size:13.5px}
+.mo .badge{display:inline-block;background:linear-gradient(180deg,#e0b84f,#c9a14a);color:#3a2410;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:4px}
+/* stats */
+.statgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.chartbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.chartbox h3{font-size:21px;color:var(--accent);margin-bottom:12px}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:62px 1fr 34px;gap:10px;align-items:center;font-size:13.5px}
+.bar .tr{background:#f1e7d6;border-radius:6px;height:16px;overflow:hidden}
+.bar .fi{height:100%;background:linear-gradient(90deg,#8d2a35,#c9a14a);border-radius:6px}
+.bar b{text-align:right;color:var(--accent)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv div{background:#fbf6ec;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.kv b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--accent);line-height:1.1}
+.kv span{font-size:12.5px;color:var(--muted)}
+/* paroisses */
+.par-list{display:flex;flex-direction:column;gap:10px;padding-bottom:30px}
+details.par{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;box-shadow:var(--shadow)}
+details.par summary{cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;list-style:none}
+details.par summary::-webkit-details-marker{display:none}
+details.par summary .nm{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;color:var(--accent)}
+details.par summary .ct{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+details.par summary::after{content:"▾";color:var(--gold-d);margin-left:6px}
+details.par[open] summary::after{content:"▴"}
+.par-rows{border-top:1px solid var(--line);padding:6px 16px 12px}
+.par-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed #eadfc9}
+.par-row:last-child{border-bottom:none}
+.par-row .yr{color:var(--muted);font-weight:600;font-size:13px}
+.par-row a{font-weight:600;text-decoration:none}
+.par-row .fn{color:var(--muted);font-size:13.5px}
+.lieu-link{background:none;border:none;padding:0;color:var(--marian);text-decoration:underline dotted;cursor:pointer;font-size:14px}
+/* évêques */
+.ev-list{display:flex;flex-direction:column;gap:14px;padding-bottom:30px;max-width:820px;margin:0 auto}
+.ev{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--violet);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+.ev .avatar{width:84px;height:84px;font-size:30px;border-radius:42px 42px 10px 10px}
+.ev .n{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700;color:var(--accent)}
+.ev .per{display:inline-block;background:var(--violet-soft);color:var(--violet);font-weight:600;font-size:13px;padding:2px 10px;border-radius:99px;margin-top:4px}
+.ev .num{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold-d);width:46px;text-align:center;flex:none}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-bottom:30px}
+.ph{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);position:relative;margin:0;cursor:zoom-in}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#efe6d5}
+.ph figcaption{padding:8px 11px;font-size:13.5px}
+.ph figcaption .dt{color:var(--muted);font-size:12px}
+.ph .rm{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12px;color:#9b1c1c}
+.lightbox img{max-width:100%;max-height:75vh;display:block;margin:0 auto;border-radius:8px}
+.hist-text p{margin:0 0 14px}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
@@ -238,6 +297,20 @@ footer.foot a{color:var(--gold-l)}
   .orn{font-size:18px;gap:8px}
   .orn span::before,.orn span::after{font-size:12px}
 }
+@media (max-width:1060px){
+  .menu{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:#5e1520;padding:8px 14px 14px;border-bottom:2px solid var(--gold);max-height:calc(100vh - 70px);overflow:auto}
+  .menu.open{display:flex}
+  .burger{display:block;margin-left:8px}
+  .don-mobile{display:inline-block;margin-left:auto}
+  .more-btn{display:none}
+  .more-panel{display:flex;position:static;border:none;padding:0;background:none;box-shadow:none;min-width:0}
+  .menu a.don-link{margin:6px 0 0;text-align:center}
+}
+@media (max-width:820px){
+  .statgrid{grid-template-columns:1fr}
+  .par-row{grid-template-columns:90px 1fr}
+  .ev .num{display:none}
+}
 @media (max-width:400px){
   .nav .wrap{padding:0 12px;gap:8px}
   .logo{font-size:15px;gap:7px}
@@ -264,9 +337,18 @@ footer.foot a{color:var(--gold-l)}
     <div class="menu" id="menu">
       <a href="#accueil" data-nav="accueil">Accueil</a>
       <a href="#pretres" data-nav="pretres">Nos prêtres</a>
+      <a href="#paroisses" data-nav="paroisses">Paroisses</a>
+      <a href="#eveques" data-nav="eveques">Évêques</a>
       <a href="#memoriam" data-nav="memoriam">In memoriam</a>
-      <a href="#a-propos" data-nav="a-propos">À propos</a>
-      <a href="#suggestions" data-nav="suggestions">Suggestions</a>
+      <a href="#galerie" data-nav="galerie">Galerie</a>
+      <div class="more" id="more">
+        <button type="button" class="more-btn" id="more-btn">Plus ▾</button>
+        <div class="more-panel">
+          <a href="#histoire" data-nav="histoire" class="hist-link">Histoire</a>
+          <a href="#a-propos" data-nav="a-propos">À propos</a>
+          <a href="#suggestions" data-nav="suggestions">Suggestions</a>
+        </div>
+      </div>
       <a href="#don" data-nav="don" class="don-link">♥ Faire un don</a>
     </div>
   </div>
@@ -300,6 +382,12 @@ footer.foot a{color:var(--gold-l)}
       <div class="stat"><b data-stat="decede">0</b><span>In memoriam</span></div>
     </div>
 
+    <section class="block hidden" id="mois-block">
+      <div class="orn"><span>Ce mois-ci</span></div>
+      <p class="muted" style="text-align:center;margin:-10px 0 16px" id="mois-sub"></p>
+      <div id="mois" class="mois"></div>
+    </section>
+
     <section class="block">
       <div class="orn"><span>Les archives</span></div>
       <div class="three">
@@ -312,6 +400,14 @@ footer.foot a{color:var(--gold-l)}
     <section class="block">
       <div class="orn"><span>Récemment ajoutés</span></div>
       <div id="recent" class="grid"></div>
+    </section>
+
+    <section class="block hidden" id="stats-block">
+      <div class="orn"><span>En chiffres</span></div>
+      <div class="statgrid">
+        <div class="chartbox"><h3>Ordinations par décennie</h3><div id="chart-dec" class="bars"></div></div>
+        <div class="chartbox"><h3>Le diocèse en quelques nombres</h3><div id="stat-more" class="kv"></div></div>
+      </div>
     </section>
 
     <div class="verse">
@@ -371,6 +467,46 @@ footer.foot a{color:var(--gold-l)}
       <h2>Réalisation</h2>
       <p>Site conçu et réalisé <b>by Ir Raby</b> — <a href="mailto:rabykonde0822@gmail.com">rabykonde0822@gmail.com</a></p>
     </div>
+  </div>
+</div>
+
+<!-- PAROISSES -->
+<div id="v-paroisses" class="view hidden">
+  <div class="wrap">
+    <div class="pagehead"><h1>⛪ Paroisses</h1><p>Les prêtres qui ont servi chaque paroisse et chaque lieu de mission, année après année, d'après leurs parcours.</p></div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q-par" type="search" placeholder="Rechercher une paroisse ou un lieu…">
+      </div>
+    </div>
+    <div id="par-list" class="par-list"></div>
+  </div>
+</div>
+
+<!-- ÉVÊQUES -->
+<div id="v-eveques" class="view hidden">
+  <div class="wrap">
+    <div class="pagehead"><h1>Nos évêques</h1><p>Les pasteurs qui ont conduit l'Église de Boma, dans l'ordre de leur épiscopat.</p></div>
+    <div id="ev-list" class="ev-list"></div>
+  </div>
+</div>
+
+<!-- GALERIE -->
+<div id="v-galerie" class="view hidden">
+  <div class="wrap">
+    <div class="pagehead"><h1>📷 Galerie</h1><p>Ordinations, jubilés, célébrations et vie du diocèse en images.</p></div>
+    <div class="toolbar admin-only hidden" style="justify-content:center"><button class="btn primary" data-addphoto>＋ Ajouter une photo</button></div>
+    <div id="gal" class="gal"></div>
+  </div>
+</div>
+
+<!-- HISTOIRE -->
+<div id="v-histoire" class="view hidden">
+  <div class="wrap">
+    <div class="pagehead"><h1>Histoire du diocèse</h1></div>
+    <div class="toolbar admin-only hidden" style="justify-content:center"><button class="btn primary" data-edithist>✏️ Modifier le texte</button></div>
+    <div id="hist" class="prose" style="margin-top:10px"></div>
   </div>
 </div>
 
@@ -440,12 +576,13 @@ footer.foot a{color:var(--gold-l)}
 <script>
 (() => {
   const STATUTS = {actif:"En ministère", retraite:"Émérite / retraité", decede:"Décédé", autre:"Autre"};
-  const state = { published: [], draft: null, admin: false, loaded: false, editing: null, view: "accueil" };
+  const state = { published: [], draft: null, site: {histoire:"", galerie:[]}, siteDraft: null, previews: {}, parSearch: "", admin: false, loaded: false, editing: null, view: "accueil" };
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   const list = () => state.admin && state.draft ? state.draft : state.published;
+  const site = () => state.admin && state.siteDraft ? state.siteDraft : state.site;
 
   /* ---------- helpers ---------- */
   const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -476,7 +613,8 @@ footer.foot a{color:var(--gold-l)}
   })();
   async function saveDraft(){ try{ await store.set("draft", state.draft); }catch(e){ toast("Impossible d'enregistrer le brouillon sur cet appareil."); throw e; } }
   const sig = arr => JSON.stringify([...arr].sort((a,b)=>a.id<b.id?-1:1));
-  const unpublished = () => state.draft && sig(state.draft) !== sig(state.published);
+  async function saveSiteDraft(){ try{ await store.set("siteDraft", state.siteDraft); }catch(e){ toast("Impossible d'enregistrer le brouillon sur cet appareil."); throw e; } }
+  const unpublished = () => (state.draft && sig(state.draft) !== sig(state.published)) || (state.siteDraft && JSON.stringify(state.siteDraft) !== JSON.stringify(state.site));
 
   /* ---------- chargement ---------- */
   async function load(){
@@ -484,6 +622,10 @@ footer.foot a{color:var(--gold-l)}
       const r = await fetch("pretres.json", {cache:"no-store"});
       if(r.ok){ const d = await r.json(); state.published = Array.isArray(d) ? d : (d.pretres || []); }
     }catch(e){ /* fichier absent : archives vides */ }
+    try{
+      const r2 = await fetch("site.json", {cache:"no-store"});
+      if(r2.ok){ const d2 = await r2.json(); state.site = {histoire: d2.histoire||"", galerie: Array.isArray(d2.galerie)?d2.galerie:[]}; }
+    }catch(e){}
     state.loaded = true;
     if(state.admin) await loadDraft();
     renderAll(); route();
@@ -491,6 +633,8 @@ footer.foot a{color:var(--gold-l)}
   async function loadDraft(){
     try{ state.draft = await store.get("draft"); }catch(e){ state.draft = null; }
     if(!state.draft) state.draft = JSON.parse(JSON.stringify(state.published));
+    try{ state.siteDraft = await store.get("siteDraft"); }catch(e){ state.siteDraft = null; }
+    if(!state.siteDraft) state.siteDraft = JSON.parse(JSON.stringify(state.site));
   }
 
   /* ---------- rendu ---------- */
@@ -542,8 +686,156 @@ footer.foot a{color:var(--gold-l)}
     const mem = L.filter(p=>p.statut==="decede").sort((a,b)=>(b.dateDeces||"").localeCompare(a.dateDeces||""));
     $("#grid-mem").innerHTML = mem.length ? mem.map(card).join("") : `<div class="empty"><h3>Aucune fiche pour le moment</h3><p>Les prêtres défunts du diocèse y seront honorés.</p></div>`;
 
+    renderMois(L); renderStats(L); renderParoisses(L); renderEveques(L); renderGalerie(); renderHistoire();
     renderAdminBar();
     if(state.view==="fiche") renderFiche(state.ficheId);
+  }
+
+  /* ---------- Ce mois-ci ---------- */
+  const JUB = {25:"Jubilé d'argent", 40:"Jubilé de rubis", 50:"Jubilé d'or", 60:"Jubilé de diamant", 70:"Jubilé de platine"};
+  function renderMois(L){
+    const now = new Date(), m = now.getMonth()+1, y = now.getFullYear();
+    const full = d => /^\d{4}-\d{2}-\d{2}$/.test(d||"") ? {y:+d.slice(0,4), m:+d.slice(5,7), d:+d.slice(8,10)} : null;
+    const items = [];
+    for(const p of L){
+      const o = full(p.dateOrdination);
+      if(o && o.m===m && p.statut!=="decede" && y>o.y){ const n=y-o.y; items.push({day:o.d, dec:false, p, n, jub:JUB[n]}); }
+      const dd = full(p.dateDeces);
+      if(p.statut==="decede" && dd && dd.m===m && y>dd.y) items.push({day:dd.d, dec:true, p, n:y-dd.y});
+    }
+    $("#mois-block").classList.toggle("hidden", !items.length);
+    if(!items.length) return;
+    items.sort((a,b)=>a.day-b.day);
+    $("#mois-sub").textContent = `${MOIS[m-1].charAt(0).toUpperCase()+MOIS[m-1].slice(1)} ${y} : rendons grâce et prions pour nos prêtres.`;
+    $("#mois").innerHTML = items.map(it => it.dec
+      ? `<a class="mo dec" href="#pretre-${esc(it.p.id)}"><span class="ic2"><span class="candle"></span></span><div><div class="t">${esc(fullName(it.p))}</div><div class="d">${it.day} ${MOIS[m-1]} · retourné à la maison du Père il y a ${it.n} an${it.n>1?"s":""}</div></div></a>`
+      : `<a class="mo" href="#pretre-${esc(it.p.id)}"><span class="ic2">${it.jub?"🎉":"✝"}</span><div><div class="t">${esc(fullName(it.p))}${it.jub?`<span class="badge">${it.jub}</span>`:""}</div><div class="d">${it.day} ${MOIS[m-1]} · ${it.n} an${it.n>1?"s":""} de sacerdoce</div></div></a>`).join("");
+  }
+
+  /* ---------- statistiques ---------- */
+  function renderStats(L){
+    const yrs = L.map(p=>year(p.dateOrdination)).filter(Boolean);
+    $("#stats-block").classList.toggle("hidden", !L.length);
+    if(!L.length) return;
+    if(yrs.length){
+      const lo = Math.floor(Math.min(...yrs)/10)*10, hi = Math.floor(Math.max(...yrs)/10)*10, rows = [];
+      for(let d=lo; d<=hi; d+=10) rows.push([d, yrs.filter(v=>v>=d && v<d+10).length]);
+      const mx = Math.max(...rows.map(r=>r[1]));
+      $("#chart-dec").innerHTML = rows.map(([d,n])=>`<div class="bar"><span>${d}s</span><div class="tr"><div class="fi" style="width:${mx?Math.max(n?4:0, n/mx*100):0}%"></div></div><b>${n}</b></div>`).join("");
+    } else $("#chart-dec").innerHTML = `<p class="muted">Ajoutez des dates d'ordination pour voir ce graphique.</p>`;
+    const nPar = paroisses(L).length, ages = L.filter(p=>p.statut!=="decede").map(p=>year(p.dateNaissance)).filter(Boolean);
+    const yNow = new Date().getFullYear(), avg = ages.length ? Math.round(ages.reduce((a,b)=>a+(yNow-b),0)/ages.length) : null;
+    const oldest = yrs.length ? Math.min(...yrs) : null;
+    $("#stat-more").innerHTML = [
+      [L.length, "prêtres archivés"], [nPar, "paroisses et lieux"],
+      [avg!==null?avg+" ans":"—", "âge moyen (vivants)"], [oldest??"—", "plus ancienne ordination"]
+    ].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+  }
+
+  /* ---------- paroisses ---------- */
+  function paroisses(L){
+    const m = new Map();
+    for(const p of L) for(const x of (p.parcours||[])){
+      const nm = (x.lieu||"").trim(); if(!nm) continue;
+      const k = norm(nm).replace(/\s+/g," ");
+      if(!m.has(k)) m.set(k, {nom:nm, rows:[]});
+      m.get(k).rows.push({p, fonction:x.fonction, debut:x.debut, fin:x.fin});
+    }
+    return [...m.values()].sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
+  }
+  function renderParoisses(L){
+    const q = norm($("#q-par").value.trim()), all = paroisses(L);
+    const arr = all.filter(x=>!q || norm(x.nom).includes(q));
+    $("#par-list").innerHTML = !all.length
+      ? `<div class="empty"><h3>Aucune paroisse pour le moment</h3><p>Les paroisses apparaissent automatiquement quand les parcours des prêtres sont remplis (champ « Paroisse / lieu »).</p></div>`
+      : !arr.length ? `<div class="empty"><h3>Aucun résultat</h3><p>Essayez un autre nom.</p></div>`
+      : arr.map(x=>{
+          const rows = x.rows.slice().sort((a,b)=>(+a.debut||9999)-(+b.debut||9999));
+          const nP = new Set(rows.map(r=>r.p.id)).size;
+          return `<details class="par"${q||arr.length===1?" open":""}><summary><span>⛪</span><span class="nm">${esc(x.nom)}</span><span class="ct">${nP} prêtre${nP>1?"s":""}</span></summary>
+            <div class="par-rows">${rows.map(r=>`<div class="par-row"><span class="yr">${esc(r.debut||"?")} – ${esc(r.fin||(r.p.statut==="decede"?"?":"auj."))}</span><span><a href="#pretre-${esc(r.p.id)}">${esc(fullName(r.p))}</a><br><span class="fn">${esc(r.fonction||"")}</span></span></div>`).join("")}</div></details>`;
+        }).join("");
+  }
+
+  /* ---------- évêques ---------- */
+  function renderEveques(L){
+    const ev = L.filter(p=>p.eveque==="oui").sort((a,b)=>(+a.debutEpiscopat||9999)-(+b.debutEpiscopat||9999));
+    $("#ev-list").innerHTML = ev.length ? ev.map((p,i)=>`<a class="ev" href="#pretre-${esc(p.id)}"><span class="num">${i+1}</span>${avatar(p)}<div>
+        <div class="n">${esc(fullName(p))}</div>
+        <span class="per">Évêque de Boma ${esc(p.debutEpiscopat||"?")} – ${esc(p.finEpiscopat||(p.statut==="decede"?"?":"aujourd'hui"))}</span>
+        ${p.devise?`<div class="muted" style="font-style:italic;margin-top:4px">« ${esc(p.devise)} »</div>`:""}</div></a>`).join("")
+      : `<div class="empty"><h3>Aucun évêque enregistré pour le moment</h3><p>Dans la fiche d'un prêtre, choisissez « Évêque du diocèse de Boma : Oui » et indiquez les années de son épiscopat.</p>${state.admin?'<p><button class="btn primary" data-add>＋ Ajouter une fiche</button></p>':""}</div>`;
+  }
+
+  /* ---------- galerie ---------- */
+  function renderGalerie(){
+    const g = (site().galerie||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+    $("#gal").innerHTML = g.length ? g.map(it=>`<figure class="ph" data-zoom="${esc(it.id)}">
+        <img src="${esc(state.previews[it.id]||it.src)}" alt="${esc(it.legende||"Photo")}" loading="lazy">
+        ${it.legende||it.date?`<figcaption>${esc(it.legende||"")}${it.date?`<div class="dt">${esc(fmtDate(it.date))}</div>`:""}</figcaption>`:""}
+        ${state.admin?`<button class="rm" data-rmphotog="${esc(it.id)}">Retirer</button>`:""}</figure>`).join("")
+      : `<div class="empty"><h3>La galerie est en préparation</h3><p>Les photos de la vie du diocèse seront bientôt publiées.</p></div>`;
+  }
+  function photoForm(){
+    if(!ghCfg()){
+      modal(`<header><h2>📷 Ajouter une photo</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+        <div class="body"><p style="margin-top:0">Pour ajouter des photos à la galerie, connectez d'abord GitHub : les photos y sont envoyées directement.</p></div>
+        <footer><button class="btn" data-close>Plus tard</button><button class="btn primary" data-gh>🔗 Connecter GitHub</button></footer>`, 460); return;
+    }
+    modal(`<form id="phform"><header><h2>📷 Ajouter une photo</h2><button type="button" class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+      <div class="body"><div class="fgrid">
+        <div class="full"><label class="fl" for="g_file">Photo *</label><input id="g_file" type="file" accept="image/*" required></div>
+        <div class="full"><label class="fl" for="g_leg">Légende</label><input id="g_leg" placeholder="Ex. Ordinations sacerdotales à la cathédrale"></div>
+        <div><label class="fl" for="g_date">Date</label><input id="g_date" type="date"></div>
+      </div><p id="g-err" style="color:#9b1c1c;min-height:1.4em;margin:10px 0 0"></p></div>
+      <footer><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">Envoyer la photo</button></footer></form>`, 520);
+  }
+  function resizeImg(file, max){
+    return new Promise((res, rej)=>{ const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => { const r = Math.min(1, max/Math.max(img.width,img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width*r); c.height = Math.round(img.height*r); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",.82)); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Image illisible.")); }; img.src = url; });
+  }
+  async function doPhoto(e){
+    e.preventDefault();
+    const f = $("#g_file").files[0], err = $("#g-err"), btn = e.target.querySelector("[type=submit]");
+    if(!f){ err.textContent = "Choisissez une photo."; return; }
+    btn.disabled = true; err.style.color = ""; err.textContent = "Préparation de la photo…";
+    try{
+      const gh = await getToken(); if(!gh) throw new Error("Reconnectez-vous à l'espace administrateur.");
+      const data = await resizeImg(f, 1600), id = newId(), path = `photos/${id}.jpg`;
+      err.textContent = "Envoi sur GitHub…";
+      await ghPut(gh, path, data.split(",")[1], "Ajout d'une photo à la galerie", true);
+      state.previews[id] = data;
+      state.siteDraft.galerie = [...(state.siteDraft.galerie||[]), {id, src:path, legende:$("#g_leg").value.trim(), date:$("#g_date").value}];
+      await saveSiteDraft(); closeModal(); renderAll();
+      toast("Photo envoyée ✓ Cliquez sur « Publier sur le site » pour l'afficher aux visiteurs.");
+    }catch(x){ err.style.color = "#9b1c1c"; err.textContent = x.message || "Échec de l'envoi."; btn.disabled = false; }
+  }
+  function zoom(id){
+    const it = (site().galerie||[]).find(x=>x.id===id); if(!it) return;
+    modal(`<header><h2 style="font-size:22px">${esc(it.legende||"Photo")}</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+      <div class="body lightbox"><img src="${esc(state.previews[it.id]||it.src)}" alt="${esc(it.legende||"")}">${it.date?`<p class="muted" style="text-align:center;margin:10px 0 0">${esc(fmtDate(it.date))}</p>`:""}</div>`, 980);
+  }
+
+  /* ---------- histoire ---------- */
+  function renderHistoire(){
+    const t = (site().histoire||"").trim();
+    $$(".hist-link").forEach(a=>a.classList.toggle("hidden", !t && !state.admin));
+    $("#hist").innerHTML = t ? `<div class="hist-text">${t.split(/\n\s*\n/).map(par=>`<p>${esc(par).replace(/\n/g,"<br>")}</p>`).join("")}</div>`
+      : `<p class="muted" style="text-align:center;margin:0">${state.admin?"Cette page est vide. Cliquez sur « Modifier le texte » pour écrire l'histoire du diocèse. Elle n'apparaîtra dans le menu des visiteurs qu'une fois remplie et publiée.":"Cette page sera bientôt disponible."}</p>`;
+  }
+  function histForm(){
+    modal(`<form id="histform"><header><h2>Histoire du diocèse</h2><button type="button" class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+      <div class="body"><label class="fl" for="h_txt">Texte (laissez une ligne vide entre deux paragraphes)</label>
+      <textarea id="h_txt" style="width:100%;min-height:320px;padding:10px 12px;border:1px solid var(--line);border-radius:8px">${esc(state.siteDraft.histoire||"")}</textarea></div>
+      <footer><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">Enregistrer</button></footer></form>`, 760);
+  }
+  async function doHist(e){
+    e.preventDefault(); state.siteDraft.histoire = $("#h_txt").value.trim();
+    try{ await saveSiteDraft(); }catch(_){ return; }
+    closeModal(); renderAll(); toast("Texte enregistré (brouillon). Pensez à publier.");
   }
 
   function renderFiche(id){
@@ -552,7 +844,7 @@ footer.foot a{color:var(--gold-l)}
     const pc = (p.parcours||[]).slice().sort((a,b)=>(+a.debut||0)-(+b.debut||0)), tl = [];
     if(p.dateDiaconat) tl.push(`<li><div class="when">${esc(fmtDate(p.dateDiaconat))}</div><div class="what">Ordination diaconale</div></li>`);
     if(p.dateOrdination) tl.push(`<li class="ord"><div class="when">${esc(fmtDate(p.dateOrdination))}</div><div class="what">Ordination sacerdotale</div><div class="where">${esc([p.lieuOrdination, p.ordonnePar?`par ${p.ordonnePar}`:""].filter(Boolean).join(" — "))}</div></li>`);
-    pc.forEach(x=> tl.push(`<li><div class="when">${esc(x.debut||"?")} – ${esc(x.fin||(p.statut==="decede"?"?":"aujourd'hui"))}</div><div class="what">${esc(x.fonction||"")}</div><div class="where">${esc(x.lieu||"")}</div></li>`));
+    pc.forEach(x=> tl.push(`<li><div class="when">${esc(x.debut||"?")} – ${esc(x.fin||(p.statut==="decede"?"?":"aujourd'hui"))}</div><div class="what">${esc(x.fonction||"")}</div><div class="where">${x.lieu?`<button class="lieu-link" data-par="${esc(x.lieu)}">${esc(x.lieu)}</button>`:""}</div></li>`));
     if(p.statut==="decede" && p.dateDeces) tl.push(`<li class="ord"><div class="when">${esc(fmtDate(p.dateDeces))}</div><div class="what">Retour à la maison du Père</div><div class="where">${esc(p.lieuDeces||"")}</div></li>`);
     const fact = (k,val)=> val?`<dt>${k}</dt><dd>${esc(val)}</dd>`:"";
     v.innerHTML = `
@@ -566,6 +858,8 @@ footer.foot a{color:var(--gold-l)}
             ${p.devise?`<div class="sub" style="font-style:italic">« ${esc(p.devise)} »</div>`:""}
           </div>
           <div class="actions">
+            <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(fullName(p)+" — Archives des Prêtres, Diocèse de Boma\n"+location.origin+location.pathname+"#pretre-"+p.id)}">🟢 WhatsApp</a>
+            <button class="btn sm" data-copy="${esc(location.origin+location.pathname+"#pretre-"+p.id)}">🔗 Copier le lien</button>
             <button class="btn sm" data-print>🖨 Imprimer</button>
             ${state.admin?`<button class="btn sm" data-edit="${esc(p.id)}">Modifier</button><button class="btn sm danger" data-del="${esc(p.id)}">Supprimer</button>`:""}
           </div>
@@ -579,6 +873,7 @@ footer.foot a{color:var(--gold-l)}
             ${fact("Ordination sacerdotale", [fmtDate(p.dateOrdination), p.lieuOrdination].filter(Boolean).join(", "))}
             ${fact("Ordonné par", p.ordonnePar)}
             ${fact("Incardination / congrégation", p.incardination)}
+            ${p.eveque==="oui"?fact("Évêque de Boma", `${p.debutEpiscopat||"?"} – ${p.finEpiscopat||(p.statut==="decede"?"?":"aujourd'hui")}`):""}
             ${fact("Décès", [fmtDate(p.dateDeces), p.lieuDeces].filter(Boolean).join(", "))}
             ${fact("Inhumation", p.inhumation)}
           </dl></aside>
@@ -599,16 +894,17 @@ footer.foot a{color:var(--gold-l)}
       if(!state.admin){ history.replaceState(null, "", location.pathname + location.search + "#pretres"); loginForm(); }
       h = "pretres";
     }
-    $("#menu").classList.remove("open");
+    $("#menu").classList.remove("open"); $("#more").classList.remove("open");
     let view = h;
     if(h.startsWith("pretre-")){ view = "fiche"; state.ficheId = h.slice(7); }
-    else { if(!["accueil","pretres","memoriam","a-propos","don","suggestions"].includes(h)) view = "accueil"; state.from = view; }
+    else { if(!["accueil","pretres","paroisses","eveques","memoriam","galerie","histoire","a-propos","don","suggestions"].includes(h)) view = "accueil"; state.from = view; }
     state.view = view;
     $("#fab").classList.toggle("hidden", view==="suggestions");
     $$(".view").forEach(e=>e.classList.add("hidden"));
     $("#v-"+view).classList.remove("hidden");
     $$("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===(view==="fiche"?"pretres":view)));
     if(view==="fiche") renderFiche(state.ficheId);
+    if(view==="paroisses" && state.parSearch){ $("#q-par").value = state.parSearch; state.parSearch = ""; renderParoisses(list()); }
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange", route);
@@ -722,14 +1018,14 @@ footer.foot a{color:var(--gold-l)}
       `Erreur GitHub (${st}).`);
   }
   const ghHeaders = t => ({"Authorization":"Bearer "+t, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"});
-  async function ghPut(gh, path, text, message){
+  async function ghPut(gh, path, text, message, isB64){
     const url = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${path}`;
     for(let attempt=0; attempt<2; attempt++){
       let sha;
       const g = await fetch(`${url}?ref=${encodeURIComponent(gh.branch)}&t=${Date.now()}`, {headers:ghHeaders(gh.token), cache:"no-store"});
       if(g.ok) sha = (await g.json()).sha; else if(g.status !== 404) throw ghErr(g.status);
       const r = await fetch(url, {method:"PUT", headers:{...ghHeaders(gh.token), "Content-Type":"application/json"},
-        body: JSON.stringify({message, content:b64utf8(text), branch:gh.branch, ...(sha?{sha}:{})})});
+        body: JSON.stringify({message, content:isB64?text:b64utf8(text), branch:gh.branch, ...(sha?{sha}:{})})});
       if(r.ok) return;
       if((r.status===409 || r.status===422) && attempt===0) continue;
       throw ghErr(r.status);
@@ -803,29 +1099,32 @@ footer.foot a{color:var(--gold-l)}
   }
   async function publish(btn){
     const text = JSON.stringify(state.draft.slice().sort(byName), null, 1);
+    const stext = JSON.stringify(state.siteDraft, null, 1);
+    const siteChanged = JSON.stringify(state.siteDraft) !== JSON.stringify(state.site);
     const gh = ghCfg() ? await getToken() : null;
-    if(!gh){ download("pretres.json", text); howTo(true); return; }
+    if(!gh){ download("pretres.json", text); if(siteChanged) setTimeout(()=>download("site.json", stext), 600); howTo(true, siteChanged); return; }
     if(btn){ btn.disabled = true; btn.textContent = "Publication en cours…"; }
     try{
-      await ghPut(gh, "pretres.json", text, `Mise à jour des fiches (${state.draft.length} prêtres)`);
-      state.published = JSON.parse(JSON.stringify(state.draft)); renderAll();
+      if(sig(state.draft) !== sig(state.published)) await ghPut(gh, "pretres.json", text, `Mise à jour des fiches (${state.draft.length} prêtres)`);
+      if(siteChanged) await ghPut(gh, "site.json", stext, "Mise à jour de la galerie / de l'histoire");
+      state.published = JSON.parse(JSON.stringify(state.draft)); state.site = JSON.parse(JSON.stringify(state.siteDraft)); renderAll();
       modal(`<header><h2>✝ Publié !</h2></header>
-        <div class="body"><p style="margin-top:0">Les <b>${state.draft.length}</b> fiche(s) ont été envoyées sur GitHub.</p>
+        <div class="body"><p style="margin-top:0">Vos modifications ont été envoyées sur GitHub (<b>${state.draft.length}</b> fiche(s)${state.site.galerie.length?`, ${state.site.galerie.length} photo(s)`:""}).</p>
         <p>Les visiteurs les verront sur le site dans <b>1 à 2 minutes</b>, le temps que GitHub mette le site à jour.</p></div>
         <footer><button class="btn primary" data-close>Parfait</button></footer>`, 460);
     }catch(x){
-      renderAll(); download("pretres.json", text);
-      toast(`${x.message || "Pas de connexion internet."} Le fichier pretres.json a été téléchargé à la place.`);
+      renderAll(); download("pretres.json", text); if(siteChanged) setTimeout(()=>download("site.json", stext), 600);
+      toast(`${x.message || "Pas de connexion internet."} Les fichiers ont été téléchargés à la place.`);
     }
   }
-  function howTo(after){
+  function howTo(after, withSite){
     modal(`<header><h2>${after?"Fichier prêt : dernière étape":"Comment publier"}</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
       <div class="body">
-        ${after?`<p>Le fichier <code>pretres.json</code> vient d'être téléchargé. Pour que les visiteurs voient vos modifications :</p>`:`<p>Vos ajouts sont d'abord gardés comme <b>brouillon</b> sur cet appareil. Pour les mettre en ligne :</p>`}
+        ${after?`<p>Le fichier <code>pretres.json</code>${withSite?" et le fichier <code>site.json</code> viennent":" vient"} d'être téléchargé${withSite?"s":""}. Pour que les visiteurs voient vos modifications :</p>`:`<p>Vos ajouts sont d'abord gardés comme <b>brouillon</b> sur cet appareil. Pour les mettre en ligne :</p>`}
         <ol class="steps">
           ${after?"":"<li>Touchez <b>« Publier (pretres.json) »</b> : un fichier est téléchargé.</li>"}
           <li>Ouvrez votre dépôt GitHub du site (ex. <code>archives-boma</code>).</li>
-          <li>Touchez <b>Add file → Upload files</b> et déposez <code>pretres.json</code> (il remplace l'ancien).</li>
+          <li>Touchez <b>Add file → Upload files</b> et déposez <code>pretres.json</code>${withSite?" et <code>site.json</code>":""} (ils remplacent les anciens).</li>
           <li>Validez avec <b>Commit changes</b>. Le site est à jour en une ou deux minutes.</li>
         </ol>
         <p class="muted">💡 Plus simple : cliquez sur <b>« 🔗 Connecter GitHub »</b> une fois, et « Publier » enverra les fiches directement sur le site.</p>
@@ -859,13 +1158,15 @@ footer.foot a{color:var(--gold-l)}
     ["seminaire","Séminaire(s) / formation","text",null,true],
     ["dateDiaconat","Ordination diaconale","date"],["dateOrdination","Ordination sacerdotale","date"],
     ["lieuOrdination","Lieu d'ordination"],["ordonnePar","Ordonné par"],
-    ["incardination","Incardination / congrégation"],["devise","Devise sacerdotale"],
+    ["incardination","Incardination / congrégation"],["devise","Devise sacerdotale / épiscopale"],
+    ["eveque","Évêque du diocèse de Boma ?","select",["non","oui"]],["debutEpiscopat","Évêque de Boma depuis (année)"],
+    ["finEpiscopat","Jusqu'en (année, vide si en fonction)"],
     ["dateDeces","Date de décès","date"],["lieuDeces","Lieu de décès"],
     ["inhumation","Lieu d'inhumation","text",null,true],
   ];
   function field([k,lab,type="text",opts,full],p){
     const v = p[k]??"";
-    if(type==="select") return `<div class="${full?"full":""}"><label class="fl" for="f_${k}">${lab}</label><select id="f_${k}" name="${k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?"selected":""}>${esc(STATUTS[o]||o)}</option>`).join("")}</select></div>`;
+    if(type==="select") return `<div class="${full?"full":""}"><label class="fl" for="f_${k}">${lab}</label><select id="f_${k}" name="${k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?"selected":""}>${esc(({...STATUTS, non:"Non", oui:"Oui"})[o]||o)}</option>`).join("")}</select></div>`;
     return `<div class="${full?"full":""}"><label class="fl" for="f_${k}">${lab}</label><input id="f_${k}" name="${k}" type="${type}" value="${esc(v)}"></div>`;
   }
   const prow = (x={}) => `<div class="prow"><input class="pd" placeholder="Début" inputmode="numeric" value="${esc(x.debut||"")}"><input class="pfin" placeholder="Fin" inputmode="numeric" value="${esc(x.fin||"")}"><input class="pf" placeholder="Fonction (curé, vicaire, recteur…)" value="${esc(x.fonction||"")}"><input class="pl" placeholder="Paroisse / lieu" value="${esc(x.lieu||"")}"><button type="button" class="x" data-rmrow>✕</button></div>`;
@@ -925,6 +1226,9 @@ footer.foot a{color:var(--gold-l)}
 
   /* ---------- événements ---------- */
   document.addEventListener("click", async e=>{
+    if(!e.target.closest("#more")) $("#more").classList.remove("open");
+    const z = e.target.closest("[data-zoom]");
+    if(z && !e.target.closest("button")){ zoom(z.dataset.zoom); return; }
     const t = e.target.closest("button"); if(!t) return;
     if(t.id==="burger") $("#menu").classList.toggle("open");
     else if(t.hasAttribute("data-add")) openForm();
@@ -937,6 +1241,11 @@ footer.foot a{color:var(--gold-l)}
     else if(t.hasAttribute("data-rmphoto")){ delete state.editing.photo; $("#ph-prev").innerHTML = avatar(state.editing); t.remove(); }
     else if(t.hasAttribute("data-print")) window.print();
     else if(t.hasAttribute("data-publish")) publish(t);
+    else if(t.id==="more-btn"){ e.stopPropagation(); $("#more").classList.toggle("open"); }
+    else if(t.dataset.par!==undefined){ state.parSearch = t.dataset.par; location.hash = "paroisses"; }
+    else if(t.hasAttribute("data-addphoto")) photoForm();
+    else if(t.hasAttribute("data-edithist")) histForm();
+    else if(t.dataset.rmphotog){ e.stopPropagation(); const id=t.dataset.rmphotog; state.siteDraft.galerie = state.siteDraft.galerie.filter(x=>x.id!==id); await saveSiteDraft(); renderAll(); toast("Photo retirée (brouillon). Pensez à publier."); }
     else if(t.hasAttribute("data-gh")) ghForm();
     else if(t.hasAttribute("data-ghforget")){ try{ localStorage.removeItem(GH_KEY); }catch(_){} closeModal(); renderAll(); toast("GitHub déconnecté sur cet ordinateur."); }
     else if(t.hasAttribute("data-howto")) howTo(false);
@@ -948,7 +1257,7 @@ footer.foot a{color:var(--gold-l)}
     else if(t.dataset.copy){ const v=t.dataset.copy; let ok=false;
       try{ await navigator.clipboard.writeText(v); ok=true; }catch(_){
         try{ const ta=document.createElement("textarea"); ta.value=v; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove(); }catch(__){} }
-      toast(ok?"Numéro copié : "+v:"Numéro : "+v); }
+      const isUrl=/^https?:/.test(v); toast(ok?(isUrl?"Lien copié ✓":"Numéro copié : "+v):(isUrl?"Lien : ":"Numéro : ")+v); }
     else if(t.hasAttribute("data-showpw")){ const i=$("#pw"); i.type = i.type==="password"?"text":"password"; }
     else if(t.hasAttribute("data-logout")){ state.admin=false; state.pw=null; renderAll(); if(state.view==="fiche") renderFiche(state.ficheId); toast("Vous avez quitté l'administration."); }
   });
@@ -964,9 +1273,10 @@ footer.foot a{color:var(--gold-l)}
     location.href = `mailto:rabykonde0822@gmail.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
     $("#sugg-note").innerHTML = "Votre messagerie devrait s'ouvrir avec le message prêt : appuyez sur <b>Envoyer</b> pour le transmettre. Si rien ne s'est ouvert, touchez « Copier le message » et envoyez-le à <b>rabykonde0822@gmail.com</b>. Merci pour votre suggestion !";
   }
-  document.addEventListener("submit", e=>{ if(e.target.id==="sugg") sendSugg(e); else if(e.target.id==="form") submit(e); else if(e.target.id==="login") doLogin(e); else if(e.target.id==="pwchange") doPwChange(e); else if(e.target.id==="ghform") doGh(e); });
+  document.addEventListener("submit", e=>{ if(e.target.id==="sugg") sendSugg(e); else if(e.target.id==="form") submit(e); else if(e.target.id==="login") doLogin(e); else if(e.target.id==="pwchange") doPwChange(e); else if(e.target.id==="ghform") doGh(e); else if(e.target.id==="phform") doPhoto(e); else if(e.target.id==="histform") doHist(e); });
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#modal-root").innerHTML) closeModal(); });
   ["#q","#f-statut","#f-tri"].forEach(s=>$(s).addEventListener("input", renderAll));
+  $("#q-par").addEventListener("input", ()=>renderParoisses(list()));
 
   renderAll(); route(); load();
 })();
