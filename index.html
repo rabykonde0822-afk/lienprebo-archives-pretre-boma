@@ -630,11 +630,36 @@ footer.foot a{color:var(--gold-l)}
     if(state.admin) await loadDraft();
     renderAll(); route();
   }
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function freshMeta(){ return {deleted:[], galDeleted:[], baseIds:state.published.map(p=>p.id), baseGal:(state.site.galerie||[]).map(g=>g.id), histEdited:false}; }
+  async function saveMeta(){ try{ await store.set("meta", state.meta); }catch(_){} }
+  // Fusion : la version en ligne + les changements faits sur cet appareil (le plus récent gagne)
+  function mergeList(remote, local, deleted, baseIds){
+    const R = new Map(remote.map(p=>[p.id,p])), out = new Map();
+    for(const p of remote) if(!deleted.includes(p.id)) out.set(p.id, p);
+    for(const p of local){
+      if(deleted.includes(p.id)) continue;
+      const r = R.get(p.id);
+      if(r){ if((p.misAJour||"") > (r.misAJour||"")) out.set(p.id, p); }
+      else if(!baseIds.includes(p.id)) out.set(p.id, p);   // ajouté sur cet appareil
+    }
+    return [...out.values()];
+  }
+  function mergeGal(remote, local, deleted, baseGal){
+    const R = new Set(remote.map(g=>g.id));
+    return [...remote.filter(g=>!deleted.includes(g.id)), ...local.filter(g=>!R.has(g.id) && !baseGal.includes(g.id) && !deleted.includes(g.id))];
+  }
+  function mergeSite(remote, local, m){
+    return {histoire: m.histEdited ? (local.histoire||"") : (remote.histoire||""), galerie: mergeGal(remote.galerie||[], local.galerie||[], m.galDeleted, m.baseGal)};
+  }
   async function loadDraft(){
-    try{ state.draft = await store.get("draft"); }catch(e){ state.draft = null; }
-    if(!state.draft) state.draft = JSON.parse(JSON.stringify(state.published));
-    try{ state.siteDraft = await store.get("siteDraft"); }catch(e){ state.siteDraft = null; }
-    if(!state.siteDraft) state.siteDraft = JSON.parse(JSON.stringify(state.site));
+    let d = null, sd = null, m = null;
+    try{ d = await store.get("draft"); sd = await store.get("siteDraft"); m = await store.get("meta"); }catch(_){}
+    if(!m) m = {deleted:[], galDeleted:[], baseIds:[], baseGal:[], histEdited:!!(sd && sd.histoire && sd.histoire!==state.site.histoire)};
+    state.draft = d ? mergeList(state.published, d, m.deleted, m.baseIds) : clone(state.published);
+    state.siteDraft = sd ? mergeSite(state.site, sd, m) : clone(state.site);
+    state.meta = {...freshMeta(), deleted:m.deleted.filter(id=>state.published.some(p=>p.id===id)), galDeleted:m.galDeleted.filter(id=>(state.site.galerie||[]).some(g=>g.id===id)), histEdited:m.histEdited};
+    if(d || sd){ await store.set("draft", state.draft).catch(()=>{}); await store.set("siteDraft", state.siteDraft).catch(()=>{}); await saveMeta(); }
   }
 
   /* ---------- rendu ---------- */
@@ -833,7 +858,7 @@ footer.foot a{color:var(--gold-l)}
       <footer><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">Enregistrer</button></footer></form>`, 760);
   }
   async function doHist(e){
-    e.preventDefault(); state.siteDraft.histoire = $("#h_txt").value.trim();
+    e.preventDefault(); state.siteDraft.histoire = $("#h_txt").value.trim(); state.meta.histEdited = true; await saveMeta();
     try{ await saveSiteDraft(); }catch(_){ return; }
     closeModal(); renderAll(); toast("Texte enregistré (brouillon). Pensez à publier.");
   }
@@ -950,6 +975,16 @@ footer.foot a{color:var(--gold-l)}
     }catch(x){ err.textContent = "Ouvrez le site par son adresse https:// pour vous connecter."; btn.disabled = false; return; }
     state.pw = $("#pw").value;
     fails = 0; state.admin = true;
+    // connexion GitHub partagée entre ordinateurs
+    try{
+      const a = await getAuth();
+      if(a.gh && JSON.stringify(a.gh) !== localStorage.getItem(GH_KEY)){
+        const prev = localStorage.getItem(GH_KEY); localStorage.setItem(GH_KEY, JSON.stringify(a.gh));
+        if(!(await getToken())){ if(prev) localStorage.setItem(GH_KEY, prev); else localStorage.removeItem(GH_KEY); }
+      } else if(!a.gh && ghCfg()){
+        const gh = await getToken(); if(gh) await pushAdmin(gh, a, ghCfg(), "Partage de la connexion GitHub entre ordinateurs");
+      }
+    }catch(_){}
     closeModal(); await loadDraft(); renderAll(); if(state.view==="fiche") renderFiche(state.ficheId);
     toast("Bienvenue dans l'espace administrateur.");
   }
@@ -957,10 +992,10 @@ footer.foot a{color:var(--gold-l)}
     modal(`<form id="pwchange">
       <header><h2>🔑 Changer le mot de passe</h2><button type="button" class="btn ghost" data-close style="margin-left:auto">✕</button></header>
       <div class="body">
-        <label class="fl" for="np1">Nouveau mot de passe (8 caractères minimum)</label>
-        <input id="np1" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px">
+        <label class="fl" for="np1">Nouveau mot de passe (10 caractères minimum, avec lettres, chiffres et signes)</label>
+        <input id="np1" type="password" autocomplete="new-password" minlength="10" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px">
         <label class="fl" for="np2" style="margin-top:12px">Confirmez le mot de passe</label>
-        <input id="np2" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px">
+        <input id="np2" type="password" autocomplete="new-password" minlength="10" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px">
         <p id="np-err" style="color:#9b1c1c;min-height:1.4em;margin:8px 0 0"></p>
         <p class="muted" style="margin:0">Si GitHub est connecté, le nouveau mot de passe est envoyé automatiquement. Sinon, un fichier <code>admin.json</code> est téléchargé : déposez-le sur GitHub. Il fonctionnera une ou deux minutes après.</p>
       </div>
@@ -970,7 +1005,7 @@ footer.foot a{color:var(--gold-l)}
   async function doPwChange(e){
     e.preventDefault();
     const a = $("#np1").value, b = $("#np2").value, err = $("#np-err");
-    if(a.length < 8){ err.textContent = "8 caractères minimum."; return; }
+    if(a.length < 10){ err.textContent = "10 caractères minimum (mélangez lettres, chiffres et signes)."; return; }
     if(a !== b){ err.textContent = "Les deux mots de passe ne sont pas identiques."; return; }
     const salt = hex(crypto.getRandomValues(new Uint8Array(16))), iter = 150000;
     let hash; try{ hash = await derive(a, salt, iter); }catch(_){ err.textContent = "Impossible ici : ouvrez le site par son adresse https://."; return; }
@@ -979,8 +1014,9 @@ footer.foot a{color:var(--gold-l)}
     if(gh){
       const btn = e.target.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Envoi sur GitHub…";
       try{
-        await ghPut(gh, "admin.json", text, "Nouveau mot de passe administrateur");
-        state.pw = a; await saveToken(gh.token, gh.owner, gh.repo, gh.branch); authCfg = {salt, iter, hash};
+        const ghc = await encryptToken(a, gh.token, gh.owner, gh.repo, gh.branch);
+        await pushAdmin(gh, {salt, iter, hash}, ghc, "Nouveau mot de passe administrateur");
+        state.pw = a; localStorage.setItem(GH_KEY, JSON.stringify(ghc));
         closeModal(); toast("Mot de passe changé ✓ Il sera actif sur le site dans 1 à 2 minutes."); return;
       }catch(x){ btn.disabled = false; btn.textContent = "Créer admin.json"; err.textContent = x.message + " Le fichier va être téléchargé à la place."; }
     }
@@ -996,10 +1032,20 @@ footer.foot a{color:var(--gold-l)}
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
     return crypto.subtle.deriveKey({name:"PBKDF2", hash:"SHA-256", salt:unhex(saltHex), iterations:150000}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
   }
-  async function saveToken(token, owner, repo, branch){
+  async function encryptToken(pw, token, owner, repo, branch){
     const salt = hex(crypto.getRandomValues(new Uint8Array(16))), iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, await aesKey(state.pw, salt), new TextEncoder().encode(token));
-    localStorage.setItem(GH_KEY, JSON.stringify({owner, repo, branch, salt, iv:hex(iv), ct:hex(ct)}));
+    const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, await aesKey(pw, salt), new TextEncoder().encode(token));
+    return {owner, repo, branch, salt, iv:hex(iv), ct:hex(ct)};
+  }
+  async function saveToken(token, owner, repo, branch){
+    const c = await encryptToken(state.pw, token, owner, repo, branch);
+    localStorage.setItem(GH_KEY, JSON.stringify(c)); return c;
+  }
+  // admin.json contient le mot de passe (haché) et la clé GitHub (chiffrée avec le mot de passe) :
+  // ainsi, n'importe quel ordinateur est connecté après le mot de passe.
+  async function pushAdmin(gh, auth, ghc, msg){
+    const obj = {salt:auth.salt, iter:auth.iter, hash:auth.hash, ...(ghc?{gh:ghc}:{})};
+    await ghPut(gh, "admin.json", JSON.stringify(obj), msg); authCfg = obj;
   }
   async function getToken(){
     const c = ghCfg(); if(!c || !state.pw) return null;
@@ -1031,12 +1077,19 @@ footer.foot a{color:var(--gold-l)}
       throw ghErr(r.status);
     }
   }
+  async function ghGetJSON(gh, path){
+    const url = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${path}?ref=${encodeURIComponent(gh.branch)}&t=${Date.now()}`;
+    const r = await fetch(url, {headers:{...ghHeaders(gh.token), "Accept":"application/vnd.github.raw+json"}, cache:"no-store"});
+    if(r.status === 404) return null;
+    if(!r.ok) throw ghErr(r.status);
+    const t = await r.text(); try{ return JSON.parse(t); }catch(_){ return null; }
+  }
   function ghForm(){
     const c = ghCfg() || GH_DEFAULT;
     modal(`<form id="ghform">
       <header><h2>🔗 Connecter GitHub</h2><button type="button" class="btn ghost" data-close style="margin-left:auto">✕</button></header>
       <div class="body">
-        <p style="margin-top:0">Une fois connecté, le bouton <b>« Publier »</b> envoie directement les fiches sur votre site, sans téléchargement. À faire une seule fois par ordinateur.</p>
+        <p style="margin-top:0">Une fois connecté, le bouton <b>« Publier »</b> envoie directement les fiches sur votre site. <b>À faire une seule fois :</b> ensuite, tout ordinateur sur lequel vous entrez le mot de passe administrateur est connecté automatiquement.</p>
         <p><b>Créer la clé d'accès sur GitHub :</b></p>
         <ol class="steps">
           <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (connecté à votre compte).</li>
@@ -1055,7 +1108,7 @@ footer.foot a{color:var(--gold-l)}
           </div>
         </details>
         <p id="gh-err" style="color:#9b1c1c;min-height:1.4em;margin:10px 0 0"></p>
-        <p class="muted" style="margin:0;font-size:13px">🔒 La clé reste uniquement sur cet ordinateur, chiffrée avec votre mot de passe administrateur. Ne la donnez à personne et ne la mettez jamais dans un fichier du site.</p>
+        <p class="muted" style="margin:0;font-size:13px">🔒 La clé est chiffrée avec votre mot de passe administrateur : seule une personne qui connaît ce mot de passe peut l'utiliser. Choisissez donc un mot de passe solide, et ne donnez la clé à personne.</p>
       </div>
       <footer>${ghCfg()?'<button type="button" class="btn danger" data-ghforget style="margin-right:auto">Déconnecter</button>':''}<button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">Connecter</button></footer>
     </form>`, 620);
@@ -1069,9 +1122,11 @@ footer.foot a{color:var(--gold-l)}
     try{
       const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {headers:ghHeaders(token), cache:"no-store"});
       if(!r.ok) throw ghErr(r.status);
-      await saveToken(token, owner, repo, branch);
+      const c = await saveToken(token, owner, repo, branch);
+      err.textContent = "Partage de la connexion avec vos autres ordinateurs…";
+      await pushAdmin({...c, token}, await getAuth(), c, "Connexion GitHub partagée");
     }catch(x){ err.style.color = "#9b1c1c"; err.textContent = x.message || "Connexion impossible. Vérifiez votre connexion internet."; btn.disabled = false; return; }
-    closeModal(); renderAll(); toast("GitHub connecté ✓ « Publier » enverra désormais les fiches directement sur le site.");
+    closeModal(); renderAll(); toast("GitHub connecté ✓ Tous vos ordinateurs le seront aussi, avec votre mot de passe.");
   }
 
   /* ---------- administration ---------- */
@@ -1105,11 +1160,21 @@ footer.foot a{color:var(--gold-l)}
     if(!gh){ download("pretres.json", text); if(siteChanged) setTimeout(()=>download("site.json", stext), 600); howTo(true, siteChanged); return; }
     if(btn){ btn.disabled = true; btn.textContent = "Publication en cours…"; }
     try{
-      if(sig(state.draft) !== sig(state.published)) await ghPut(gh, "pretres.json", text, `Mise à jour des fiches (${state.draft.length} prêtres)`);
-      if(siteChanged) await ghPut(gh, "site.json", stext, "Mise à jour de la galerie / de l'histoire");
-      state.published = JSON.parse(JSON.stringify(state.draft)); state.site = JSON.parse(JSON.stringify(state.siteDraft)); renderAll();
+      // 1. récupérer la toute dernière version en ligne (au cas où un autre ordinateur a publié entre-temps)
+      const rp = await ghGetJSON(gh, "pretres.json"), rs = await ghGetJSON(gh, "site.json");
+      const remoteP = Array.isArray(rp) ? rp : (rp && rp.pretres) || [], remoteS = rs || {histoire:"", galerie:[]};
+      // 2. fusionner avec les changements de cet ordinateur
+      const mergedP = mergeList(remoteP, state.draft, state.meta.deleted, state.meta.baseIds).sort(byName);
+      const mergedS = mergeSite(remoteS, state.siteDraft, state.meta);
+      // 3. envoyer seulement ce qui a changé
+      if(sig(mergedP) !== sig(remoteP)) await ghPut(gh, "pretres.json", JSON.stringify(mergedP, null, 1), `Mise à jour des fiches (${mergedP.length} prêtres)`);
+      if(JSON.stringify(mergedS) !== JSON.stringify({histoire:remoteS.histoire||"", galerie:remoteS.galerie||[]})) await ghPut(gh, "site.json", JSON.stringify(mergedS, null, 1), "Mise à jour de la galerie / de l'histoire");
+      // 4. tout est en ligne : on repart de la version publiée
+      state.published = mergedP; state.site = mergedS; state.draft = clone(mergedP); state.siteDraft = clone(mergedS); state.meta = freshMeta();
+      try{ await store.del("draft"); await store.del("siteDraft"); await store.del("meta"); }catch(_){}
+      renderAll();
       modal(`<header><h2>✝ Publié !</h2></header>
-        <div class="body"><p style="margin-top:0">Vos modifications ont été envoyées sur GitHub (<b>${state.draft.length}</b> fiche(s)${state.site.galerie.length?`, ${state.site.galerie.length} photo(s)`:""}).</p>
+        <div class="body"><p style="margin-top:0">Vos modifications ont été envoyées sur le site (<b>${state.draft.length}</b> fiche(s)${state.site.galerie.length?`, ${state.site.galerie.length} photo(s)`:""}).</p>
         <p>Les visiteurs les verront sur le site dans <b>1 à 2 minutes</b>, le temps que GitHub mette le site à jour.</p></div>
         <footer><button class="btn primary" data-close>Parfait</button></footer>`, 460);
     }catch(x){
@@ -1128,7 +1193,7 @@ footer.foot a{color:var(--gold-l)}
           <li>Validez avec <b>Commit changes</b>. Le site est à jour en une ou deux minutes.</li>
         </ol>
         <p class="muted">💡 Plus simple : cliquez sur <b>« 🔗 Connecter GitHub »</b> une fois, et « Publier » enverra les fiches directement sur le site.</p>
-        <p class="muted">Gardez aussi ce fichier comme sauvegarde. Sur un autre appareil, utilisez « Importer » pour reprendre le travail.</p>
+        <p class="muted">Gardez aussi ce fichier comme sauvegarde.</p>
       </div>
       <footer><button class="btn primary" data-close>Compris</button></footer>`, 560);
   }
@@ -1234,7 +1299,7 @@ footer.foot a{color:var(--gold-l)}
     else if(t.hasAttribute("data-add")) openForm();
     else if(t.dataset.edit) openForm(state.draft.find(x=>x.id===t.dataset.edit));
     else if(t.dataset.del) confirmDel(t.dataset.del);
-    else if(t.dataset.confirmdel){ state.draft = state.draft.filter(x=>x.id!==t.dataset.confirmdel); await saveDraft(); closeModal(); renderAll(); location.hash="pretres"; toast("Fiche supprimée (brouillon)."); }
+    else if(t.dataset.confirmdel){ const did = t.dataset.confirmdel; if(!state.meta.deleted.includes(did)) state.meta.deleted.push(did); await saveMeta(); state.draft = state.draft.filter(x=>x.id!==did); await saveDraft(); closeModal(); renderAll(); location.hash="pretres"; toast("Fiche supprimée (brouillon)."); }
     else if(t.hasAttribute("data-close")) closeModal();
     else if(t.hasAttribute("data-addrow")) $("#prows").insertAdjacentHTML("beforeend", prow());
     else if(t.hasAttribute("data-rmrow")) t.closest(".prow").remove();
@@ -1245,9 +1310,9 @@ footer.foot a{color:var(--gold-l)}
     else if(t.dataset.par!==undefined){ state.parSearch = t.dataset.par; location.hash = "paroisses"; }
     else if(t.hasAttribute("data-addphoto")) photoForm();
     else if(t.hasAttribute("data-edithist")) histForm();
-    else if(t.dataset.rmphotog){ e.stopPropagation(); const id=t.dataset.rmphotog; state.siteDraft.galerie = state.siteDraft.galerie.filter(x=>x.id!==id); await saveSiteDraft(); renderAll(); toast("Photo retirée (brouillon). Pensez à publier."); }
+    else if(t.dataset.rmphotog){ e.stopPropagation(); const id=t.dataset.rmphotog; if(!state.meta.galDeleted.includes(id)) state.meta.galDeleted.push(id); await saveMeta(); state.siteDraft.galerie = state.siteDraft.galerie.filter(x=>x.id!==id); await saveSiteDraft(); renderAll(); toast("Photo retirée (brouillon). Pensez à publier."); }
     else if(t.hasAttribute("data-gh")) ghForm();
-    else if(t.hasAttribute("data-ghforget")){ try{ localStorage.removeItem(GH_KEY); }catch(_){} closeModal(); renderAll(); toast("GitHub déconnecté sur cet ordinateur."); }
+    else if(t.hasAttribute("data-ghforget")){ try{ const gh = await getToken(); if(gh) await pushAdmin(gh, await getAuth(), null, "Déconnexion GitHub"); }catch(_){} try{ localStorage.removeItem(GH_KEY); }catch(_){} closeModal(); renderAll(); toast("GitHub déconnecté sur cet ordinateur."); }
     else if(t.hasAttribute("data-howto")) howTo(false);
     else if(t.hasAttribute("data-pwchange")) pwForm();
     else if(t.hasAttribute("data-copysugg")){ if(!$("#s_msg").value.trim()){ toast("Écrivez d'abord votre message."); return; }
