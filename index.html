@@ -286,6 +286,17 @@ details.par[open] summary::after{content:"▴"}
 .leaflet-popup-content b{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--accent)}
 .tag.seminariste{background:var(--marian-soft);color:var(--marian)}
 .card.seminariste{border-top-color:var(--marian)}
+/* bannière d'installation */
+.install-banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:12px;background:#5e1520;color:#fbf4ea;border:2px solid var(--gold);border-radius:14px;padding:10px 12px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);width:min(560px,calc(100vw - 24px));animation:ibin .35s ease-out}
+@keyframes ibin{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.install-banner img{width:44px;height:44px;border-radius:10px;flex:none}
+.ib-txt{flex:1;min-width:0;line-height:1.3}
+.ib-txt b{display:block;font-size:15px;color:#fff3cf}
+.ib-txt span{font-size:12.5px;opacity:.85}
+.ib-x{background:none;border:none;color:#f6e9d6;font-size:16px;padding:4px 6px;flex:none}
+body.has-banner .fab{bottom:96px}
+@media (max-width:420px){.ib-txt span{display:none}}
+@media print{.install-banner{display:none!important}}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
@@ -666,6 +677,12 @@ footer.foot a{color:var(--gold-l)}
 </footer>
 
 <a href="#suggestions" class="fab" id="fab" title="Faire une suggestion">💬 <span>Suggestions</span></a>
+<div id="install-banner" class="install-banner hidden" role="dialog" aria-label="Installer l'application">
+  <img src="icons/icon-192.png" alt="" onerror="this.src='favicon.png'">
+  <div class="ib-txt"><b>Installer l'application</b><span>Archives Boma sur votre écran d'accueil, même sans internet.</span></div>
+  <button class="btn gold" data-installnow>📲 Installer</button>
+  <button class="ib-x" data-installclose aria-label="Fermer">✕</button>
+</div>
 <div id="modal-root"></div>
 <div id="toast" class="toast hidden"></div>
 
@@ -1031,9 +1048,21 @@ self.addEventListener("fetch", e => {
     }catch(_){}
   }
   let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+  const IB_KEY = "archives-boma-install-later";
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  function bannerAllowed(){
+    if(isStandalone() || state.admin) return false;
+    try{ const t = +localStorage.getItem(IB_KEY) || 0; if(Date.now() - t < 7*24*3600*1000) return false; }catch(_){}
+    return true;
+  }
+  function showBanner(){ if(!bannerAllowed()) return; setTimeout(()=>{ if(!bannerAllowed()) return; $("#install-banner").classList.remove("hidden"); document.body.classList.add("has-banner"); }, 4000); }
+  function hideBanner(later){ $("#install-banner").classList.add("hidden"); document.body.classList.remove("has-banner"); if(later){ try{ localStorage.setItem(IB_KEY, String(Date.now())); }catch(_){} } }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; showBanner(); });
+  window.addEventListener("appinstalled", () => { hideBanner(false); deferredPrompt = null; toast("✅ Application installée ! Retrouvez « Archives Boma » sur votre écran d'accueil."); });
+  // iPhone / iPad : pas d'installation automatique possible, la bannière ouvre les explications
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandalone()) window.addEventListener("load", showBanner);
   async function installApp(){
-    if(deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(_){} deferredPrompt = null; return; }
+    if(deferredPrompt){ hideBanner(false); deferredPrompt.prompt(); try{ const c = await deferredPrompt.userChoice; if(c && c.outcome==="dismissed") hideBanner(true); }catch(_){} deferredPrompt = null; return; }
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), installed = window.matchMedia("(display-mode: standalone)").matches;
     modal(`<header><h2>📲 Installer l'application</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
       <div class="body">${installed?`<p style="margin-top:0">✅ L'application est déjà installée sur cet appareil.</p>`:
@@ -1310,7 +1339,7 @@ self.addEventListener("fetch", e => {
       if(!ok){ fails++; if(fails>=5){ lockUntil = Date.now()+60000; fails = 0; } err.textContent = "Mot de passe incorrect."; btn.disabled = false; $("#pw").select(); return; }
     }catch(x){ err.textContent = "Ouvrez le site par son adresse https:// pour vous connecter."; btn.disabled = false; return; }
     state.pw = $("#pw").value;
-    fails = 0; state.admin = true;
+    fails = 0; state.admin = true; hideBanner(false);
     // connexion GitHub partagée entre ordinateurs
     try{
       const a = await getAuth();
@@ -1645,6 +1674,8 @@ self.addEventListener("fetch", e => {
     else if(t.hasAttribute("data-rmphoto")){ delete state.editing.photo; $("#ph-prev").innerHTML = avatar(state.editing); t.remove(); }
     else if(t.hasAttribute("data-print")) window.print();
     else if(t.hasAttribute("data-publish")) publish(t);
+    else if(t.hasAttribute("data-installnow")){ hideBanner(false); installApp(); }
+    else if(t.hasAttribute("data-installclose")) hideBanner(true);
     else if(t.id==="more-btn"){ e.stopPropagation(); $("#more").classList.toggle("open"); }
     else if(t.dataset.par!==undefined){ if(state.view==="paroisses"){ $("#q-par").value = t.dataset.par; renderParoisses(list().filter(p=>p.statut!=="seminariste")); window.scrollTo({top:$("#par-list").offsetTop-80, behavior:"smooth"}); } else { state.parSearch = t.dataset.par; location.hash = "paroisses"; } }
     else if(t.dataset.geo!==undefined) geoForm(t.dataset.geo);
