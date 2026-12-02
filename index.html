@@ -693,6 +693,23 @@ html[data-theme=dark] .condo .msg{background:#251d1a}
 .visits-home{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;padding:8px 16px;width:max-content;max-width:100%;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:14px;box-shadow:var(--shadow)}
 .visits-home b{color:var(--accent);font-size:16px}
 html[data-theme=dark] .visits-home b{color:#f0cf86}
+.hero .wrap>*{min-width:0}
+.hero-search form{width:100%;box-sizing:border-box}
+.hero-search input{width:100%;min-width:0}
+.annuaire{overflow-x:auto}
+@media (max-width:600px){.annuaire{padding:14px}.annuaire table{font-size:13px}}
+@media (max-width:480px){
+  .hero h1{font-size:31px;line-height:1.15}
+  .hero p.lead{font-size:15.5px}
+  .hero .arch{max-width:170px!important}
+  .hero .arch figcaption{font-size:14px;white-space:nowrap}
+  .hero .wrap{padding-top:22px;gap:18px}
+  .hero-search input{font-size:15px;padding:12px 12px}
+  .hero-search button{padding:0 12px}
+  .hero-search button span{display:none}
+  .pagehead h1{font-size:28px}
+  .stats .stat b{font-size:30px}
+}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
