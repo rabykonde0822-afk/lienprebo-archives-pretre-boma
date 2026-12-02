@@ -689,6 +689,10 @@ html[data-theme=dark] .condo .msg{background:#251d1a}
 .map-legend .dot{width:12px;height:12px;border-radius:50%;background:#2a81cb;display:inline-block}
 .map-legend .dot.v{background:#5b3a7a;border:2px solid #f3d98e}
 
+.visits{margin:6px 0 2px;font-size:13.5px;color:#f3d98e;display:flex;align-items:center;justify-content:center;gap:6px}
+.visits-home{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;padding:8px 16px;width:max-content;max-width:100%;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:14px;box-shadow:var(--shadow)}
+.visits-home b{color:var(--accent);font-size:16px}
+html[data-theme=dark] .visits-home b{color:#f0cf86}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
@@ -849,6 +853,8 @@ footer.foot a{color:var(--gold-l)}
       <div class="stat"><b data-stat="retraite">0</b><span>Émérites</span></div>
       <div class="stat"><b data-stat="decede">0</b><span>In memoriam</span></div>
     </div>
+
+    <div class="visits-home hidden" id="visits-home"><i data-i=eye></i> Déjà <b data-visits>—</b> visites sur les Archives</div>
 
     <section class="block hidden" id="mois-block">
       <div class="orn"><span>Ce mois-ci</span></div>
@@ -1304,6 +1310,7 @@ footer.foot a{color:var(--gold-l)}
 
 <footer class="foot">
   <div class="lat">« In memoria aeterna erit iustus »</div>
+  <div class="visits hidden" id="visits-foot"><i data-i=eye></i> <b data-visits>—</b> visites sur le site</div>
   <div style="margin-top:4px"><i data-i=cross></i> Archives des Prêtres — Diocèse de Boma · by Ir Raby</div>
   <div style="margin-top:4px"><a href="#don"><i data-i=heart></i> Faire un don</a> · <a href="#suggestions"><i data-i=message></i> Suggestions</a> · <i data-i=mail></i> <a href="mailto:lien.prebo@gmail.com">lien.prebo@gmail.com</a> · <a href="mailto:prebo47@yahoo.fr">prebo47@yahoo.fr</a></div>
   <div style="margin-top:6px;font-size:12.5px"><a href="#aide"><i data-i=help></i> Aide</a> · <a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales et conditions</a> · <a href="#installer"><i data-i=install></i> Installer l'application</a></div>
@@ -3182,11 +3189,23 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
   /* ---------- compteur de visites (GoatCounter) ---------- */
   let gcLoaded = false;
   function initCounter(){
+    showVisits();
     const code = state.site.goatcounter; if(!code || gcLoaded || state.admin) return;
     if(!/^[a-z0-9-]{2,40}$/.test(code)) return;
     gcLoaded = true; window.goatcounter = {no_onload:true};
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.dataset.goatcounter = `https://${code}.goatcounter.com/count`; sc.onload = () => countVisit(); document.head.appendChild(sc);
+  }
+  let visitsShown = false;
+  async function showVisits(){
+    const code = state.site.goatcounter; if(visitsShown || !code || !/^[a-z0-9-]{2,40}$/.test(code)) return;
+    visitsShown = true;
+    try{
+      const r = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`, {cache:"no-store"}); if(!r.ok) return;
+      const d = await r.json(); const n = String(d.count||"").trim(); if(!n || n==="0") return;
+      $$("[data-visits]").forEach(e=>e.textContent = n.replace(/,/g, " "));
+      $("#visits-foot").classList.remove("hidden"); $("#visits-home").classList.remove("hidden");
+    }catch(_){}
   }
   let lastCounted = "";
   function countVisit(){
