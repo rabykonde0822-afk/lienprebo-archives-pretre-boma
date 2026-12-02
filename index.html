@@ -24,7 +24,7 @@
 <meta name="keywords" content="diocèse de Boma, prêtres, archives, clergé, Boma, Kongo Central, RDC, cathédrale de Boma, Église catholique, in memoriam">
 <link rel="canonical" href="https://rabykonde0822-afk.github.io/lienprebo-archives-pretre-boma/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Archives des Prêtres — Diocèse de Boma","alternateName":"Appli Archives Prêtres Diocèse de Boma","url":"https://rabykonde0822-afk.github.io/lienprebo-archives-pretre-boma/","inLanguage":"fr","description":"Archives des prêtres du diocèse de Boma : vie, ordination et parcours pastoral.","author":{"@type":"Person","name":"Ir Raby"},"publisher":{"@type":"Organization","name":"LIEN PREBO","email":"lien.prebo@gmail.com"}}</script>
-<script>try{if(localStorage.getItem("archives-boma-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>try{if(localStorage.getItem("archives-boma-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");var f=localStorage.getItem("archives-boma-fs");if(f==="1"||f==="2")document.documentElement.setAttribute("data-fs",f)}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -536,9 +536,14 @@ details.faq .fa ol,details.faq .fa ul{margin:6px 0;padding-left:20px}
 [data-i=trash]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6'/%3E%3Cpath d='M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E")}
 
 /* ===== mode sombre ===== */
-.theme-btn{background:none;border:1px solid rgba(255,255,255,.3);color:#f3d98e;border-radius:8px;width:38px;height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;margin-left:6px}
+.theme-btn{background:none;border:1px solid rgba(255,255,255,.3);color:#f3d98e;border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;margin-left:6px}
 .theme-btn:hover{background:rgba(255,255,255,.08)}
-.theme-btn [data-i]{width:19px;height:19px}
+.theme-btn [data-i]{width:18px;height:18px}
+.menu a{white-space:nowrap}
+.theme-btn{margin-left:4px}
+@media (min-width:1061px) and (max-width:1320px){.menu a{padding:8px 8px;font-size:14px}.menu{gap:2px}.logo{font-size:19px}}
+@media (max-width:480px){.don-mobile{font-size:0;padding:6px 9px}.don-mobile [data-i]{font-size:15px}.nav .logo>span:last-child{font-size:15px}.theme-btn{width:32px;margin-left:3px}.burger{margin-left:4px!important;padding:5px 8px}}
+@media (max-width:360px){.nav .logo>span:last-child{display:none}}
 .theme-btn .t-sun{display:none}
 html[data-theme=dark] .theme-btn .t-sun{display:inline-block}
 html[data-theme=dark] .theme-btn .t-moon{display:none}
@@ -601,6 +606,50 @@ html[data-theme=dark] img{filter:brightness(.92)}
 .u-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--paper)}
 .u-row .n{flex:1;font-weight:600}
 .u-row .r{font-size:12px;color:var(--muted);font-weight:400}
+
+[data-i=heartline]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.3s-7.4-4.6-9.2-9.3A4.8 4.8 0 0 1 12 7.7a4.8 4.8 0 0 1 9.2 3.3c-1.8 4.7-9.2 9.3-9.2 9.3z'/%3E%3C/svg%3E")}
+[data-i=speaker]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/%3E%3Cpath d='M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E")}
+[data-i=stop]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E")}
+[data-i=textsize]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19 8 6l5 13M4.8 14.5h6.4'/%3E%3Cpath d='M14.5 19l3.3-8.5L21 19M15.6 16.2h4.4'/%3E%3C/svg%3E")}
+[data-i=share]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='18.5' r='2.5'/%3E%3Cpath d='m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1'/%3E%3C/svg%3E")}
+[data-i=sparkle]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/%3E%3Cpath d='M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z'/%3E%3C/svg%3E")}
+[data-i=star]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z'/%3E%3C/svg%3E")}
+
+.hero-search{position:relative;max-width:560px;margin:0 0 22px}
+.hero-search form{display:flex;background:#fffdf8;border-radius:14px;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.22);overflow:hidden}
+.hero-search input{flex:1;border:0;outline:0;padding:14px 16px;font:inherit;font-size:16px;background:transparent;color:#2a2420;min-width:0}
+.hero-search button{border:0;background:linear-gradient(180deg,#e0b84f,#c9a14a);color:#3a2410;font-weight:600;padding:0 18px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:15px}
+.hero-search button [data-i]{width:20px;height:20px}
+.hs-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fffdf8;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.25);z-index:20;overflow:hidden;text-align:left}
+.hs-list a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#2a2420;text-decoration:none;border-bottom:1px solid #f0e6d4}
+.hs-list a:last-child{border-bottom:0}
+.hs-list a:hover,.hs-list a.on{background:#f8efdd}
+.hs-list small{color:#76695f;display:block;font-size:12.5px}
+.hs-list .avatar,.hs-list .av{width:34px!important;height:34px!important;font-size:13px!important;flex:none}
+@media (max-width:1060px){.hero-search{margin-left:auto;margin-right:auto}}
+.pjour{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,var(--paper),#fbf3e2);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.pjour .av-wrap>*{width:110px!important;height:110px!important;font-size:34px!important}
+.pjour h3{font-size:28px;margin:2px 0 4px}
+.pjour .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);font-weight:600;display:flex;align-items:center;gap:6px}
+.pjour p{margin:8px 0 12px;color:var(--muted)}
+@media (max-width:640px){.pjour{grid-template-columns:1fr;text-align:center}.pjour .av-wrap{display:flex;justify-content:center}.pjour .k{justify-content:center}}
+html[data-theme=dark] .pjour{background:var(--paper)}
+.card .fav-dot{position:absolute;right:30px;top:9px;color:#b3263a}
+.card .fav-dot [data-i]{width:15px;height:15px}
+.btn.faved{background:#fbe7ea!important;color:#9b1c2e!important;border-color:#e9b8c0!important}
+.btn.speaking{background:var(--accent)!important;color:#fff!important}
+html[data-fs="1"] body{zoom:1.12}
+html[data-fs="2"] body{zoom:1.25}
+.nv-day{margin:22px 0 10px;font-weight:600;color:var(--gold-d);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.nv-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:8px 0;text-decoration:none;color:var(--ink)}
+.nv-row:hover{border-color:var(--gold)}
+.nv-row .avatar,.nv-row .av{width:44px!important;height:44px!important;font-size:15px!important;flex:none}
+.nv-row b{display:block}
+.nv-row small{color:var(--muted)}
+.nv-badge{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--green-soft);color:var(--green);white-space:nowrap}
+.nv-badge.maj{background:var(--marian-soft);color:var(--marian)}
+.foot-share{margin-top:10px}
+.foot-share .btn{background:transparent;color:#f3d98e;border:1px solid rgba(243,217,142,.5)}
 
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
@@ -716,6 +765,9 @@ footer.foot a{color:var(--gold-l)}
           <a href="#frise" data-nav="frise"><i data-i=timeline></i> Frise chronologique</a>
           <a href="#statistiques" data-nav="statistiques"><i data-i=chart></i> Statistiques</a>
           <a href="#priere" data-nav="priere"><i data-i=candle></i> Prière pour les prêtres</a>
+          <a href="#nouveautes" data-nav="nouveautes"><i data-i=sparkle></i> Nouveautés</a>
+          <a href="#favoris" data-nav="favoris"><i data-i=heartline></i> Mes favoris</a>
+          <a href="#partager" class="share-link"><i data-i=share></i> Partager le site</a>
           <a href="#a-propos" data-nav="a-propos"><i data-i=info></i> À propos</a>
           <a href="#suggestions" data-nav="suggestions"><i data-i=message></i> Suggestions</a>
           <a href="#aide" data-nav="aide"><i data-i=help></i> Aide</a>
@@ -724,6 +776,7 @@ footer.foot a{color:var(--gold-l)}
       </div>
       <a href="#don" data-nav="don" class="don-link"><i data-i=heart></i> Faire un don</a>
     </div>
+    <button type="button" class="theme-btn" id="fs-btn" aria-label="Taille du texte" title="Agrandir le texte"><i data-i=textsize></i></button>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="Mode sombre / clair" title="Mode sombre / clair"><i data-i=moon class="t-moon"></i><i data-i=sun class="t-sun"></i></button>
   </div>
 </nav>
@@ -740,6 +793,7 @@ footer.foot a{color:var(--gold-l)}
         <div class="kicker">Diocèse de Boma · Archives</div>
         <h1>La mémoire vivante de nos prêtres</h1>
         <p class="lead">Leur vie, leur ordination et chaque étape de leur ministère au service du peuple de Dieu. Ces archives rassemblent l'histoire de ceux qui ont servi et servent l'Église de Boma.<br><span class="by">— by Ir Raby</span></p>
+        <div class="hero-search"><form id="hsearch" role="search" autocomplete="off"><input id="hs-q" type="search" placeholder="Chercher un prêtre, une paroisse…" aria-label="Chercher un prêtre"><button type="submit"><i data-i=search></i><span>Chercher</span></button></form><div id="hs-list" class="hs-list hidden"></div></div>
         <div class="cta">
           <a class="btn gold" href="#pretres">Découvrir nos prêtres</a>
           <a class="btn outline-l" href="#memoriam">In memoriam</a>
@@ -772,9 +826,15 @@ footer.foot a{color:var(--gold-l)}
       </div>
     </section>
 
+    <section class="block hidden" id="pjour-block">
+      <div class="orn"><span>Un prêtre à découvrir</span></div>
+      <div id="pjour"></div>
+    </section>
+
     <section class="block">
       <div class="orn"><span>Récemment ajoutés</span></div>
       <div id="recent" class="grid"></div>
+      <div class="more-stats"><a class="btn" href="#nouveautes"><i data-i=sparkle></i> Voir toutes les nouveautés</a></div>
     </section>
 
     <section class="block hidden" id="stats-block">
@@ -1025,6 +1085,22 @@ footer.foot a{color:var(--gold-l)}
   </div>
 </div>
 
+<!-- NOUVEAUTÉS -->
+<div id="v-nouveautes" class="view hidden">
+  <div class="wrap" style="max-width:820px">
+    <div class="pagehead"><h1><i data-i=sparkle></i> Nouveautés</h1><p>Les dernières fiches ajoutées ou mises à jour.</p></div>
+    <div id="nv-list"></div>
+  </div>
+</div>
+
+<!-- FAVORIS -->
+<div id="v-favoris" class="view hidden">
+  <div class="wrap">
+    <div class="pagehead"><h1><i data-i=heartline></i> Mes favoris</h1><p>Les prêtres que vous gardez près de vous. Ils restent enregistrés sur cet appareil.</p></div>
+    <div id="fav-grid" class="grid"></div>
+  </div>
+</div>
+
 <!-- AIDE -->
 <div id="v-aide" class="view hidden">
   <div class="wrap">
@@ -1174,6 +1250,7 @@ footer.foot a{color:var(--gold-l)}
   <div style="margin-top:4px"><i data-i=cross></i> Archives des Prêtres — Diocèse de Boma · by Ir Raby</div>
   <div style="margin-top:4px"><a href="#don"><i data-i=heart></i> Faire un don</a> · <a href="#suggestions"><i data-i=message></i> Suggestions</a> · <i data-i=mail></i> <a href="mailto:lien.prebo@gmail.com">lien.prebo@gmail.com</a> · <a href="mailto:prebo47@yahoo.fr">prebo47@yahoo.fr</a></div>
   <div style="margin-top:6px;font-size:12.5px"><a href="#aide"><i data-i=help></i> Aide</a> · <a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales et conditions</a> · <a href="#installer"><i data-i=install></i> Installer l'application</a></div>
+  <div class="foot-share"><button type="button" class="btn sm" data-shareSite><i data-i=share></i> Partager le site</button></div>
   <div style="margin-top:6px;opacity:.8;font-size:12px"><a href="#admin"><i data-i=key></i> Espace administrateur</a></div>
 </footer>
 
@@ -1305,7 +1382,7 @@ footer.foot a{color:var(--gold-l)}
         ${p.ordinationPrevue?`<div class="meta">Ordination prévue : ${esc(p.ordinationPrevue)}</div>`:""}<span class="tag seminariste">Séminariste</span></div></a>`;
     const life = p.statut==="decede" ? `${year(p.dateNaissance)??"?"} – ${year(p.dateDeces)??"?"}` : (p.dateNaissance?`Né en ${year(p.dateNaissance)}`:"");
     return `<a class="card ${esc(p.statut||"")}" href="#pretre-${esc(p.id)}">
-      ${avatar(p)}
+      ${isFav(p.id)?'<span class="fav-dot" title="Dans mes favoris"><i data-i=heart></i></span>':""}${avatar(p)}
       <div>
         <h3>${esc(fullName(p)||"Sans nom")}</h3>
         <div class="meta">${[life, ord?`Ordonné en ${ord}`:""].filter(Boolean).map(esc).join(" · ")}</div>
@@ -1353,7 +1430,7 @@ footer.foot a{color:var(--gold-l)}
     $("#grid-mem").innerHTML = mem.length ? mem.map(card).join("") : `<div class="empty"><h3>Aucune fiche pour le moment</h3><p>Les prêtres défunts du diocèse y seront honorés.</p></div>`;
 
     renderMois(L); renderStats(L); renderParoisses(L); renderEveques(L); renderGalerie(); renderHistoire();
-    renderAnnuaire(L, ALL); renderNominations(L); renderFrise(L); renderStatsPage(L, ALL); renderPrieres(); renderDocuments(); renderVocations(ALL); renderMapIfVisible();
+    renderAnnuaire(L, ALL); renderNominations(L); renderFrise(L); renderStatsPage(L, ALL); renderPrieres(); renderPJour(L); renderNouveautes(ALL); renderFavoris(ALL); renderDocuments(); renderVocations(ALL); renderMapIfVisible();
     renderAdminBar();
     if(state.view==="fiche") renderFiche(state.ficheId);
     requestAnimationFrame(()=>animateIn());
@@ -1408,6 +1485,8 @@ footer.foot a{color:var(--gold-l)}
     frise:["Frise chronologique", "L'histoire du diocèse de Boma et de ses prêtres, année après année."],
     statistiques:["Statistiques", "Le clergé du diocèse de Boma en chiffres et en graphiques."],
     priere:["Prière pour les prêtres", "Prions pour les prêtres, les défunts et les vocations du diocèse de Boma."],
+    nouveautes:["Nouveautés", "Les dernières fiches ajoutées ou mises à jour dans les Archives des Prêtres du diocèse de Boma."],
+    favoris:["Mes favoris", "Les prêtres que vous avez gardés en favoris sur cet appareil."],
     aide:["Aide", "Comment utiliser le site des Archives des Prêtres du diocèse de Boma : rechercher, partager, installer, contribuer."],
     confidentialite:["Politique de confidentialité", "Comment le site des Archives des Prêtres de Boma traite les informations."],
     mentions:["Mentions légales et conditions", "Éditeur, hébergement et conditions d'utilisation du site."],
@@ -3268,6 +3347,121 @@ Amen.`}
       ${other.length?`<div class="vlinks">${other.map(u=>`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener"><i data-i=video></i> ${label(u)}</a>`).join("")}</div>`:""}</section>`;
   }
 
+
+  /* ---------- recherche sur l'accueil ---------- */
+  (function(){
+    const inp = $("#hs-q"), box = $("#hs-list"); let sel = -1;
+    const go = q => { $("#q").value = q; location.hash = "pretres"; renderAll(); box.classList.add("hidden"); };
+    const show = () => {
+      const q = norm(inp.value.trim()); sel = -1;
+      if(q.length < 2){ box.classList.add("hidden"); return; }
+      const res = list().filter(p=>haystack(p).includes(q)).sort(byName).slice(0,6);
+      box.innerHTML = res.length ? res.map(p=>`<a href="#pretre-${esc(p.id)}">${avatar(p)}<span><b>${esc(fullName(p))}</b><small>${esc([STATUTS[p.statut], currentRole(p)].filter(Boolean).join(" · "))}</small></span></a>`).join("") + `<a href="#pretres" data-hsall><span><b>Voir tous les résultats</b><small>dans « Nos prêtres »</small></span></a>`
+        : `<a href="#suggestions"><span><b>Aucun prêtre trouvé</b><small>Vous le connaissez ? Envoyez-nous ses informations.</small></span></a>`;
+      box.classList.remove("hidden");
+    };
+    inp.addEventListener("input", show);
+    inp.addEventListener("keydown", e=>{
+      const items = $$("#hs-list a"); if(!items.length || box.classList.contains("hidden")) return;
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); sel = (sel + (e.key==="ArrowDown"?1:-1) + items.length) % items.length; items.forEach((a,i)=>a.classList.toggle("on", i===sel)); }
+      else if(e.key==="Enter" && sel>=0){ e.preventDefault(); items[sel].click(); }
+      else if(e.key==="Escape") box.classList.add("hidden");
+    });
+    box.addEventListener("click", e=>{ const a = e.target.closest("a"); if(!a) return; if(a.hasAttribute("data-hsall")){ e.preventDefault(); go(inp.value.trim()); } else box.classList.add("hidden"); });
+    $("#hsearch").addEventListener("submit", e=>{ e.preventDefault(); go(inp.value.trim()); });
+    document.addEventListener("click", e=>{ if(!e.target.closest(".hero-search")) box.classList.add("hidden"); });
+  })();
+
+  /* ---------- un prêtre à découvrir (change chaque jour) ---------- */
+  function renderPJour(L){
+    const pool = L.filter(p=>p.nom && (p.biographie || p.photo || p.dateOrdination || (p.parcours||[]).length));
+    $("#pjour-block").classList.toggle("hidden", !pool.length);
+    if(!pool.length) return;
+    const d = new Date(), key = d.getFullYear()*1000 + Math.floor((d - new Date(d.getFullYear(),0,0))/864e5);
+    const p = pool.slice().sort((a,b)=>a.id.localeCompare(b.id))[(key*7919) % pool.length];
+    const ord = p.dateOrdination ? `Ordonné le ${fmtDate(p.dateOrdination)}` : "";
+    const bio = (p.biographie||"").trim(), ex = bio.length > 220 ? bio.slice(0, bio.lastIndexOf(" ", 220)) + "…" : bio;
+    $("#pjour").innerHTML = `<div class="pjour"><div class="av-wrap">${avatar(p)}</div><div>
+      <div class="k"><i data-i=star></i> Aujourd'hui, découvrez</div><h3>${esc(fullName(p))}</h3>
+      <div class="muted" style="font-size:14px">${esc([STATUTS[p.statut], ord, p.statut!=="decede"?currentRole(p):""].filter(Boolean).join(" · "))}</div>
+      ${ex?`<p>${esc(ex)}</p>`:"<p></p>"}
+      <a class="btn primary" href="#pretre-${esc(p.id)}">Lire sa fiche</a></div></div>`;
+  }
+
+  /* ---------- favoris (sur l'appareil) ---------- */
+  const FAV_KEY = "archives-boma-favs";
+  function favs(){ try{ const a = JSON.parse(localStorage.getItem(FAV_KEY)||"[]"); return Array.isArray(a) ? a : []; }catch(_){ return []; } }
+  const isFav = id => favs().includes(id);
+  function toggleFav(id){
+    const f = favs(), on = !f.includes(id);
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(on ? [...f, id] : f.filter(x=>x!==id))); }catch(_){ toast("Impossible d'enregistrer les favoris sur cet appareil."); return; }
+    renderAll(); if(state.view==="fiche") renderFiche(state.ficheId);
+    toast(on ? "Ajouté à vos favoris (menu Plus → Mes favoris)." : "Retiré de vos favoris.");
+  }
+  function renderFavoris(ALL){
+    const ids = favs(), arr = ALL.filter(p=>ids.includes(p.id)).sort(byName);
+    $("#fav-grid").innerHTML = arr.length ? arr.map(card).join("")
+      : `<div class="empty"><h3>Aucun favori pour le moment</h3><p>Ouvrez la fiche d'un prêtre et touchez « Ajouter aux favoris » pour le retrouver ici facilement.</p><p><a class="btn primary" href="#pretres">Voir nos prêtres</a></p></div>`;
+  }
+
+  /* ---------- nouveautés ---------- */
+  function renderNouveautes(ALL){
+    const arr = ALL.filter(p=>p.misAJour).sort((a,b)=>b.misAJour.localeCompare(a.misAJour)).slice(0,40);
+    if(!arr.length){ $("#nv-list").innerHTML = `<div class="empty"><h3>Pas encore de nouveautés</h3><p>Les fiches ajoutées ou mises à jour apparaîtront ici.</p></div>`; return; }
+    let html = "", cur = "";
+    for(const p of arr){
+      const day = p.misAJour.slice(0,10);
+      if(day!==cur){ cur = day; html += `<div class="nv-day">${esc(fmtDate(day))}</div>`; }
+      const isNew = p.creeLe && p.creeLe.slice(0,10)===day;
+      html += `<a class="nv-row" href="#pretre-${esc(p.id)}">${avatar(p)}<span><b>${esc(fullName(p))}</b><small>${esc([STATUTS[p.statut], currentRole(p)].filter(Boolean).join(" · "))}</small></span><span class="nv-badge ${isNew?"":"maj"}">${isNew?"Nouvelle fiche":"Mise à jour"}</span></a>`;
+    }
+    $("#nv-list").innerHTML = html;
+  }
+
+  /* ---------- écouter la fiche ---------- */
+  function speakFiche(btn){
+    const synth = window.speechSynthesis;
+    if(synth.speaking){ synth.cancel(); $$("[data-speak]").forEach(b=>{ b.classList.remove("speaking"); b.innerHTML = "<i data-i=speaker></i> Écouter"; }); return; }
+    const p = list().find(x=>x.id===btn.dataset.speak); if(!p) return;
+    const parts = [fullName(p) + "."];
+    if(STATUTS[p.statut]) parts.push(STATUTS[p.statut] + ".");
+    if(p.dateNaissance) parts.push(`Né le ${fmtDate(p.dateNaissance)}${p.lieuNaissance?" à "+p.lieuNaissance:""}.`);
+    if(p.dateOrdination) parts.push(`Ordonné prêtre le ${fmtDate(p.dateOrdination)}${p.lieuOrdination?" à "+p.lieuOrdination:""}.`);
+    for(const x of (p.parcours||[])) if(x.fonction||x.lieu) parts.push(`${x.debut?"En "+x.debut+", ":""}${x.fonction||""}${x.lieu?" à "+x.lieu:""}.`);
+    if(p.statut==="decede" && p.dateDeces) parts.push(`Retourné à la maison du Père le ${fmtDate(p.dateDeces)}.`);
+    if(p.biographie) parts.push(p.biographie);
+    if(p.temoignages) parts.push("Témoignages. " + p.temoignages);
+    const u = new SpeechSynthesisUtterance(parts.join(" ").replace(/\bAbbé\b/g,"Abbé").replace(/\bMgr\b/g,"Monseigneur").replace(/\bP\.\s/g,"Père "));
+    u.lang = "fr-FR"; const v = synth.getVoices().find(v=>/^fr/i.test(v.lang)); if(v) u.voice = v; u.rate = .95;
+    const reset = () => $$("[data-speak]").forEach(b=>{ b.classList.remove("speaking"); b.innerHTML = "<i data-i=speaker></i> Écouter"; });
+    u.onend = reset; u.onerror = reset;
+    btn.classList.add("speaking"); btn.innerHTML = "<i data-i=stop></i> Arrêter";
+    synth.speak(u);
+  }
+  window.addEventListener("hashchange", ()=>{ try{ if(window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); }catch(_){} });
+
+  /* ---------- taille du texte ---------- */
+  $("#fs-btn").addEventListener("click", ()=>{
+    const cur = +(document.documentElement.getAttribute("data-fs")||0), nx = (cur+1)%3;
+    if(nx) document.documentElement.setAttribute("data-fs", String(nx)); else document.documentElement.removeAttribute("data-fs");
+    try{ localStorage.setItem("archives-boma-fs", String(nx)); }catch(_){}
+    toast(["Texte normal", "Texte agrandi", "Texte très grand"][nx]);
+  });
+
+  /* ---------- partager le site ---------- */
+  async function shareSite(){
+    const url = location.origin + location.pathname, title = "Archives des Prêtres — Diocèse de Boma", text = "Découvrez la vie et le parcours des prêtres du diocèse de Boma :";
+    if(navigator.share){ try{ await navigator.share({title, text, url}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+    modal(`<header><h2><i data-i=share></i> Partager le site</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+      <div class="body"><p style="margin-top:0">Faites connaître les Archives des Prêtres à vos proches :</p>
+      <div class="toolbar" style="justify-content:flex-start;flex-wrap:wrap">
+        <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text+"\n"+url)}"><i data-i=whatsapp></i> WhatsApp</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}"><i data-i=share></i> Facebook</a>
+        <button class="btn" data-copy="${esc(url)}"><i data-i=link></i> Copier le lien</button>
+        <a class="btn" href="#affiche"><i data-i=qr></i> QR code</a>
+      </div></div>`, 520);
+  }
+
   /* ---------- Ce mois-ci ---------- */
   const JUB = {25:"Jubilé d'argent", 40:"Jubilé de rubis", 50:"Jubilé d'or", 60:"Jubilé de diamant", 70:"Jubilé de platine"};
   function renderMois(L){
@@ -3445,6 +3639,8 @@ Amen.`}
             <button class="btn sm" data-copy="${esc(location.origin+location.pathname+"#pretre-"+p.id)}"><i data-i=link></i> Copier le lien</button>
             <button class="btn sm" data-qr="${esc(p.id)}"><i data-i=qr></i> QR code</button>
             <button class="btn sm" data-print><i data-i=printer></i> Imprimer</button>
+            <button class="btn sm ${isFav(p.id)?"faved":""}" data-fav="${esc(p.id)}"><i data-i=${isFav(p.id)?"heart":"heartline"}></i> ${isFav(p.id)?"Dans mes favoris":"Ajouter aux favoris"}</button>
+            ${"speechSynthesis" in window?`<button class="btn sm" data-speak="${esc(p.id)}"><i data-i=speaker></i> Écouter</button>`:""}
             ${state.admin?`<button class="btn sm" data-edit="${esc(p.id)}">Modifier</button><button class="btn sm danger" data-del="${esc(p.id)}">Supprimer</button>`:""}
           </div>
         </div>
@@ -3479,6 +3675,7 @@ Amen.`}
   /* ---------- navigation ---------- */
   async function route(){
     let h = location.hash.slice(1) || "accueil";
+    if(h==="partager"){ history.replaceState(null, "", location.pathname + location.search + "#" + (state.view||"accueil")); shareSite(); return; }
     if(h==="installer"){ history.replaceState(null, "", location.pathname + location.search + "#" + (state.view||"accueil")); installApp(); return; }
     if(h==="admin"){
       if(!state.admin){ history.replaceState(null, "", location.pathname + location.search + "#pretres"); loginForm(); }
@@ -3487,7 +3684,7 @@ Amen.`}
     $("#menu").classList.remove("open"); $("#more").classList.remove("open");
     let view = h;
     if(h.startsWith("pretre-")){ view = "fiche"; state.ficheId = h.slice(7); }
-    else { if(!["accueil","pretres","paroisses","eveques","memoriam","galerie","histoire","a-propos","don","suggestions","aide","frise","statistiques","priere","confidentialite","mentions","affiche","annuaire","nominations","documents","vocations"].includes(h)) view = "accueil"; state.from = view; }
+    else { if(!["accueil","pretres","paroisses","eveques","memoriam","galerie","histoire","a-propos","don","suggestions","aide","frise","statistiques","priere","nouveautes","favoris","confidentialite","mentions","affiche","annuaire","nominations","documents","vocations"].includes(h)) view = "accueil"; state.from = view; }
     state.view = view;
     $("#fab").classList.toggle("hidden", view==="suggestions"); $("#help-fab").classList.toggle("hidden", view==="aide");
     $$(".view").forEach(e=>e.classList.add("hidden"));
@@ -3496,7 +3693,7 @@ Amen.`}
     $("#crumb").textContent = view==="fiche" ? (()=>{ const p=list().find(x=>x.id===state.ficheId); return p?fullName(p):""; })() : ((PAGE_META[view]||[])[0]||"");
     const vEl = $("#v-"+view); vEl.classList.remove("hidden"); vEl.classList.remove("v-enter"); void vEl.offsetWidth; vEl.classList.add("v-enter");
     $$("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===(view==="fiche"?"pretres":view)));
-    $("#more-btn").classList.toggle("on", ["affiche","annuaire","nominations","documents","vocations","histoire","a-propos","suggestions","aide","frise","statistiques","priere","confidentialite","mentions"].includes(view));
+    $("#more-btn").classList.toggle("on", ["affiche","annuaire","nominations","documents","vocations","histoire","a-propos","suggestions","aide","frise","statistiques","priere","nouveautes","favoris","confidentialite","mentions"].includes(view));
     if(view==="fiche") renderFiche(state.ficheId);
     if(view==="paroisses" && state.parSearch){ $("#q-par").value = state.parSearch; state.parSearch = ""; renderParoisses(list().filter(p=>p.statut!=="seminariste")); }
     window.scrollTo(0,0);
@@ -3905,7 +4102,7 @@ Amen.`}
   }
   const prow = (x={}) => `<div class="prow"><input class="pd" placeholder="Début" inputmode="numeric" value="${esc(x.debut||"")}"><input class="pfin" placeholder="Fin" inputmode="numeric" value="${esc(x.fin||"")}"><input class="pf" placeholder="Fonction (curé, vicaire, recteur…)" value="${esc(x.fonction||"")}"><input class="pl" placeholder="Paroisse / lieu" value="${esc(x.lieu||"")}"><button type="button" class="x" data-rmrow>✕</button></div>`;
   function openForm(p){
-    p = p ? JSON.parse(JSON.stringify(p)) : {id:newId(), titre:"Abbé", statut:"actif", parcours:[]};
+    p = p ? JSON.parse(JSON.stringify(p)) : {id:newId(), titre:"Abbé", statut:"actif", parcours:[], creeLe:new Date().toISOString()};
     state.editing = p;
     modal(`<form id="form">
       <header><h2>${p.nom?"Modifier la fiche":"Nouvelle fiche"}</h2><button type="button" class="btn ghost" data-close style="margin-left:auto">✕</button></header>
@@ -3995,6 +4192,9 @@ Amen.`}
     else if(t.dataset.geo!==undefined) geoForm(t.dataset.geo);
     else if(t.hasAttribute("data-adddoc")) docForm();
     else if(t.hasAttribute("data-addfrise")) friseForm();
+    else if(t.dataset.fav){ toggleFav(t.dataset.fav); }
+    else if(t.dataset.speak){ speakFiche(t); }
+    else if(t.hasAttribute("data-sharesite")) shareSite();
     else if(t.dataset.rmfrise){ const id=t.dataset.rmfrise; if(!state.meta.friseDeleted) state.meta.friseDeleted=[]; if(!state.meta.friseDeleted.includes(id)) state.meta.friseDeleted.push(id); await saveMeta(); state.siteDraft.frise = (state.siteDraft.frise||[]).filter(x=>x.id!==id); await saveSiteDraft(); renderAll(); toast("Événement retiré (brouillon). Pensez à publier."); }
     else if(t.hasAttribute("data-admins")) adminsForm();
     else if(t.dataset.deluser) delUser(t);
