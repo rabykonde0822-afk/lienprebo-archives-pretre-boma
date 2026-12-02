@@ -1958,6 +1958,9 @@ self.addEventListener("fetch", e => {
     else if(t.hasAttribute("data-print")) window.print();
     else if(t.hasAttribute("data-publish")) publish(t);
     else if(t.hasAttribute("data-goback")) goBack();
+    else if(t.hasAttribute("data-copymail")){ const v = state.mailCopy||SUGG_TO; let ok=false;
+      try{ await navigator.clipboard.writeText(v); ok=true; }catch(_){ try{ const ta=document.createElement("textarea"); ta.value=v; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove(); }catch(__){} }
+      toast(ok ? "Copié ✓ Collez-le dans votre messagerie." : "Copie impossible : notez l'adresse "+SUGG_TO); }
     else if(t.hasAttribute("data-noticeok")) closeNotice();
     else if(t.dataset.sugg){ location.hash = "suggestions"; setTimeout(()=>{ const sel=$("#s_type"); if(sel) sel.value = t.dataset.sugg; const m=$("#s_msg"); if(m) m.focus(); }, 80); }
     else if(t.hasAttribute("data-installnow")){ hideBanner(false); installApp(); }
@@ -1993,25 +1996,43 @@ self.addEventListener("fetch", e => {
       body: `${g("message")}\n\n—\nNom : ${g("nom")||"(non indiqué)"}\nContact : ${g("contact")||"(non indiqué)"}\nType : ${g("type")}\nEnvoyé depuis le site des Archives des Prêtres – Diocèse de Boma` };
   }
   const SUGG_TO = "lien.prebo@gmail.com", SUGG_CC = "prebo47@yahoo.fr";
-  function sendSugg(e){
-    e.preventDefault();
-    if(!$("#s_msg").value.trim()){ toast("Écrivez votre message."); $("#s_msg").focus(); return; }
-    const t = suggText(), su = encodeURIComponent(t.subject), bo = encodeURIComponent(t.body);
-    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${SUGG_TO}&cc=${SUGG_CC}&su=${su}&body=${bo}`;
-    const yahoo = `https://compose.mail.yahoo.com/?to=${SUGG_TO}&cc=${SUGG_CC}&subject=${su}&body=${bo}`;
-    const app = `mailto:${SUGG_TO}?cc=${SUGG_CC}&subject=${su}&body=${bo}`;
-    modal(`<header><h2>✉ Envoyer votre suggestion</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+  // Choix de messagerie (Gmail / Yahoo / application) pour TOUS les liens e-mail du site
+  function mailChooser({to, cc, subject, body, title, intro, copyText}){
+    const enc = encodeURIComponent, su = enc(subject||""), bo = enc(body||"");
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}${cc?`&cc=${enc(cc)}`:""}${subject?`&su=${su}`:""}${body?`&body=${bo}`:""}`;
+    const yahoo = `https://compose.mail.yahoo.com/?to=${enc(to)}${cc?`&cc=${enc(cc)}`:""}${subject?`&subject=${su}`:""}${body?`&body=${bo}`:""}`;
+    const q = [cc?`cc=${enc(cc)}`:"", subject?`subject=${su}`:"", body?`body=${bo}`:""].filter(Boolean).join("&");
+    const app = `mailto:${to}${q?"?"+q:""}`;
+    state.mailCopy = copyText || to;
+    modal(`<header><h2>✉ ${esc(title||"Nous écrire")}</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
       <div class="body">
-        <p style="margin-top:0">Votre message est prêt. Choisissez votre messagerie : elle s'ouvre avec tout déjà rempli, il ne reste qu'à appuyer sur <b>Envoyer</b>.</p>
+        <p style="margin-top:0">${intro||`Choisissez votre messagerie : elle s'ouvre avec l'adresse déjà remplie${subject?" et le sujet":""}.`}</p>
         <div class="mail-choices">
           <a class="mail-btn" href="${gmail}" target="_blank" rel="noopener"><span class="mi" style="background:#ea4335">G</span><span><b>Gmail</b><small>Ouvre Gmail directement</small></span></a>
           <a class="mail-btn" href="${yahoo}" target="_blank" rel="noopener"><span class="mi" style="background:#6001d2">Y!</span><span><b>Yahoo Mail</b><small>Ouvre Yahoo Mail directement</small></span></a>
-          <a class="mail-btn" href="${app}"><span class="mi" style="background:#7a1f2b">✉</span><span><b>Application e-mail</b><small>Outlook, Mail, Gmail du téléphone…</small></span></a>
+          <a class="mail-btn" href="${app}" data-rawmail><span class="mi" style="background:#7a1f2b">✉</span><span><b>Application e-mail</b><small>Outlook, Mail, Gmail du téléphone…</small></span></a>
         </div>
-        <p class="muted" style="margin:14px 0 0;font-size:13.5px">Rien ne s'ouvre ? Touchez <b>Copier le message</b>, puis collez-le dans un e-mail à <b>${SUGG_TO}</b>.</p>
+        <p class="muted" style="margin:14px 0 0;font-size:13.5px">Adresse : <b>${esc(to)}</b>${cc?` (copie : ${esc(cc)})`:""}</p>
       </div>
-      <footer><button class="btn" data-copysugg>⧉ Copier le message</button><button class="btn primary" data-close>Fermer</button></footer>`, 520);
+      <footer><button class="btn" data-copymail>⧉ ${copyText?"Copier le message":"Copier l'adresse"}</button><button class="btn primary" data-close>Fermer</button></footer>`, 520);
   }
+  function sendSugg(e){
+    e.preventDefault();
+    if(!$("#s_msg").value.trim()){ toast("Écrivez votre message."); $("#s_msg").focus(); return; }
+    const t = suggText();
+    mailChooser({to:SUGG_TO, cc:SUGG_CC, subject:t.subject, body:t.body, title:"Envoyer votre suggestion",
+      intro:"Votre message est prêt. Choisissez votre messagerie : elle s'ouvre avec tout déjà rempli, il ne reste qu'à appuyer sur <b>Envoyer</b>.",
+      copyText:t.subject+"\n\n"+t.body});
+  }
+  // intercepte tous les liens mailto: du site
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="mailto:"]'); if(!a || a.hasAttribute("data-rawmail")) return;
+    e.preventDefault(); e.stopPropagation();
+    const raw = a.getAttribute("href").slice(7), [addr, qs] = raw.split("?"), p = new URLSearchParams(qs||"");
+    const list = decodeURIComponent(addr).split(",").map(x=>x.trim()).filter(Boolean);
+    const to = list[0] || SUGG_TO, cc = [ ...list.slice(1), p.get("cc") ].filter(Boolean).join(",");
+    mailChooser({to, cc, subject:p.get("subject")||"", body:p.get("body")||""});
+  }, true);
   document.addEventListener("submit", e=>{ if(e.target.id==="sugg") sendSugg(e); else if(e.target.id==="form") submit(e); else if(e.target.id==="login") doLogin(e); else if(e.target.id==="pwchange") doPwChange(e); else if(e.target.id==="ghform") doGh(e); else if(e.target.id==="phform") doPhoto(e); else if(e.target.id==="docform") doDoc(e); else if(e.target.id==="gcform") doGc(e); else if(e.target.id==="geoform") doGeo(e); else if(e.target.id==="histform") doHist(e); });
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#modal-root").innerHTML) closeModal(); });
   ["#q","#f-statut","#f-tri"].forEach(s=>$(s).addEventListener("input", renderAll));
