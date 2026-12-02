@@ -387,6 +387,12 @@ body.has-banner .fab{bottom:96px}
 .btn-back:active{transform:scale(.97)}
 .crumb{color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media print{.backbar{display:none!important}}
+.mail-choices{display:flex;flex-direction:column;gap:10px}
+.mail-btn{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbf6ec;text-decoration:none;color:var(--ink);transition:transform .15s ease, border-color .2s ease, box-shadow .2s ease}
+.mail-btn:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:var(--shadow)}
+.mail-btn .mi{width:40px;height:40px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.mail-btn b{display:block;font-size:15.5px}
+.mail-btn small{color:var(--muted);font-size:12.5px}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
@@ -839,7 +845,7 @@ footer.foot a{color:var(--gold-l)}
         <button type="button" class="btn" data-copysugg>⧉ Copier le message</button>
         <button type="submit" class="btn primary">✉ Envoyer par e-mail</button>
       </div>
-      <p id="sugg-note" class="muted" style="margin:14px 0 0;font-size:14px">Le bouton « Envoyer » ouvre votre messagerie avec le message déjà rempli ; il vous suffit d'appuyer sur Envoyer. Si rien ne s'ouvre, copiez le message et envoyez-le à <b>lien.prebo@gmail.com</b> ou <b>prebo47@yahoo.fr</b>.</p>
+      <p id="sugg-note" class="muted" style="margin:14px 0 0;font-size:14px">Le bouton « Envoyer » vous propose Gmail, Yahoo Mail ou l'application e-mail de votre appareil, avec le message déjà rempli : il vous suffit d'appuyer sur Envoyer. Si rien ne s'ouvre, copiez le message et envoyez-le à <b>lien.prebo@gmail.com</b> ou <b>prebo47@yahoo.fr</b>.</p>
     </form>
   </div>
 </div>
@@ -1986,12 +1992,25 @@ self.addEventListener("fetch", e => {
     return { subject: `Suggestion – ${g("type")}`,
       body: `${g("message")}\n\n—\nNom : ${g("nom")||"(non indiqué)"}\nContact : ${g("contact")||"(non indiqué)"}\nType : ${g("type")}\nEnvoyé depuis le site des Archives des Prêtres – Diocèse de Boma` };
   }
+  const SUGG_TO = "lien.prebo@gmail.com", SUGG_CC = "prebo47@yahoo.fr";
   function sendSugg(e){
     e.preventDefault();
     if(!$("#s_msg").value.trim()){ toast("Écrivez votre message."); $("#s_msg").focus(); return; }
-    const t = suggText();
-    location.href = `mailto:lien.prebo@gmail.com,prebo47@yahoo.fr?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
-    $("#sugg-note").innerHTML = "Votre messagerie devrait s'ouvrir avec le message prêt : appuyez sur <b>Envoyer</b> pour le transmettre. Si rien ne s'est ouvert, touchez « Copier le message » et envoyez-le à <b>lien.prebo@gmail.com</b> ou <b>prebo47@yahoo.fr</b>. Merci pour votre suggestion !";
+    const t = suggText(), su = encodeURIComponent(t.subject), bo = encodeURIComponent(t.body);
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${SUGG_TO}&cc=${SUGG_CC}&su=${su}&body=${bo}`;
+    const yahoo = `https://compose.mail.yahoo.com/?to=${SUGG_TO}&cc=${SUGG_CC}&subject=${su}&body=${bo}`;
+    const app = `mailto:${SUGG_TO}?cc=${SUGG_CC}&subject=${su}&body=${bo}`;
+    modal(`<header><h2>✉ Envoyer votre suggestion</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
+      <div class="body">
+        <p style="margin-top:0">Votre message est prêt. Choisissez votre messagerie : elle s'ouvre avec tout déjà rempli, il ne reste qu'à appuyer sur <b>Envoyer</b>.</p>
+        <div class="mail-choices">
+          <a class="mail-btn" href="${gmail}" target="_blank" rel="noopener"><span class="mi" style="background:#ea4335">G</span><span><b>Gmail</b><small>Ouvre Gmail directement</small></span></a>
+          <a class="mail-btn" href="${yahoo}" target="_blank" rel="noopener"><span class="mi" style="background:#6001d2">Y!</span><span><b>Yahoo Mail</b><small>Ouvre Yahoo Mail directement</small></span></a>
+          <a class="mail-btn" href="${app}"><span class="mi" style="background:#7a1f2b">✉</span><span><b>Application e-mail</b><small>Outlook, Mail, Gmail du téléphone…</small></span></a>
+        </div>
+        <p class="muted" style="margin:14px 0 0;font-size:13.5px">Rien ne s'ouvre ? Touchez <b>Copier le message</b>, puis collez-le dans un e-mail à <b>${SUGG_TO}</b>.</p>
+      </div>
+      <footer><button class="btn" data-copysugg>⧉ Copier le message</button><button class="btn primary" data-close>Fermer</button></footer>`, 520);
   }
   document.addEventListener("submit", e=>{ if(e.target.id==="sugg") sendSugg(e); else if(e.target.id==="form") submit(e); else if(e.target.id==="login") doLogin(e); else if(e.target.id==="pwchange") doPwChange(e); else if(e.target.id==="ghform") doGh(e); else if(e.target.id==="phform") doPhoto(e); else if(e.target.id==="docform") doDoc(e); else if(e.target.id==="gcform") doGc(e); else if(e.target.id==="geoform") doGeo(e); else if(e.target.id==="histform") doHist(e); });
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#modal-root").innerHTML) closeModal(); });
