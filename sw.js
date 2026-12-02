@@ -1,6 +1,6 @@
-// archives-boma-app-2
-const CACHE = "archives-boma-app-2";
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./cathedrale.jpg", "./favicon.png"])).catch(() => {})); });
+// archives-boma-app-3
+const CACHE = "archives-boma-app-3";
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./pretres.json", "./site.json", "./cathedrale.jpg", "./favicon.png", "./manifest.webmanifest"])).catch(() => {})); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
