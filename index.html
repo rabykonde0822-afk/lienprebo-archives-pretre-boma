@@ -321,6 +321,7 @@ details.par[open] summary::after{content:"▴"}
 .ib-txt span{font-size:12.5px;opacity:.85}
 .ib-x{background:none;border:none;color:#f6e9d6;font-size:16px;padding:4px 6px;flex:none}
 body.has-banner .fab{bottom:96px}
+body.has-banner .help-fab{bottom:154px}
 @media (max-width:420px){.ib-txt span{display:none}}
 @media print{.install-banner{display:none!important}}
 .mm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -501,6 +502,28 @@ body.has-banner .fab{bottom:96px}
 .btn [data-i]{width:1.1em;height:1.1em}
 .om [data-i]{width:1em;height:1em}
 .po-scan [data-i]{width:.9em;height:.9em;vertical-align:-.1em}
+[data-i=info]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.5M12 7.6h.01'/%3E%3C/svg%3E")}
+[data-i=search]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E")}
+[data-i=share]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='18.5' r='2.5'/%3E%3Cpath d='m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1'/%3E%3C/svg%3E")}
+[data-i=refresh]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5A8 8 0 1 0 17.7 17'/%3E%3Cpath d='M20 4.5v7h-7'/%3E%3C/svg%3E")}
+.help-fab{position:fixed;right:16px;bottom:76px;z-index:40;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fffdf7;color:var(--accent);border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.2);text-decoration:none;animation:fabIn .6s cubic-bezier(.2,.7,.2,1) 1.15s both}
+.help-fab:hover{background:var(--gold);color:#fff}
+.help-fab [data-i]{width:24px;height:24px}
+.help-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 26px}
+.help-quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;background:#fffdf7;border:1px solid #e8dcc0;border-radius:14px;text-decoration:none;color:var(--ink,#2a1d16);font-weight:600;font-size:14px;text-align:center;transition:transform .15s,box-shadow .15s}
+.help-quick a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(110,27,38,.12)}
+.help-quick a [data-i]{width:28px;height:28px;color:var(--accent)}
+details.faq{background:#fffdf7;border:1px solid #e8dcc0;border-radius:12px;margin:10px 0;overflow:hidden}
+details.faq summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;display:flex;align-items:center;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary [data-i]{color:var(--gold-d);width:22px;height:22px}
+details.faq summary::after{content:"+";margin-left:auto;color:var(--gold-d);font-size:20px;font-weight:400}
+details.faq[open] summary::after{content:"–"}
+details.faq .fa{padding:0 16px 14px 48px;line-height:1.6}
+details.faq .fa ol,details.faq .fa ul{margin:6px 0;padding-left:20px}
+.help-contact{margin-top:24px;padding:18px;border-radius:14px;background:linear-gradient(180deg,#8d2a35,#6d1b26);color:#fff;text-align:center}
+.help-contact a{color:#f3d58a}
+@media print{.help-fab{display:none}}
 /* admin */
 .adminbar{background:#fff7e3;border:1px solid #ecd9a6;border-radius:12px;padding:12px 14px;margin:18px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#6b5418}
 .adminbar b{color:#4a3a0e}
@@ -612,8 +635,9 @@ footer.foot a{color:var(--gold-l)}
           <a href="#vocations" data-nav="vocations"><i data-i=sprout></i> Séminaristes</a>
           <a href="#affiche" data-nav="affiche"><i data-i=qr></i> Affiche avec QR code</a>
           <a href="#histoire" data-nav="histoire" class="hist-link">Histoire</a>
-          <a href="#a-propos" data-nav="a-propos"><i data-i=help></i> À propos</a>
+          <a href="#a-propos" data-nav="a-propos"><i data-i=info></i> À propos</a>
           <a href="#suggestions" data-nav="suggestions"><i data-i=message></i> Suggestions</a>
+          <a href="#aide" data-nav="aide"><i data-i=help></i> Aide</a>
           <a href="#installer" class="install-link"><i data-i=install></i> Installer l'application</a>
         </div>
       </div>
@@ -892,6 +916,48 @@ footer.foot a{color:var(--gold-l)}
   </div>
 </div>
 
+<!-- AIDE -->
+<div id="v-aide" class="view hidden">
+  <div class="wrap">
+    <div class="pagehead"><h1><i data-i=help></i> Aide</h1><p>Tout ce qu'il faut savoir pour utiliser les Archives des Prêtres.</p></div>
+    <div class="prose" style="margin-top:8px">
+      <div class="help-quick">
+        <a href="#pretres"><i data-i=search></i> Trouver un prêtre</a>
+        <a href="#suggestions"><i data-i=message></i> Envoyer une information</a>
+        <a href="#installer"><i data-i=install></i> Installer l'application</a>
+        <a href="#don"><i data-i=heart></i> Faire un don</a>
+      </div>
+      <h2>Questions fréquentes</h2>
+      <details class="faq" open><summary><i data-i=search></i> Comment trouver un prêtre ?</summary><div class="fa">
+        <ol><li>Ouvrez <a href="#pretres">Nos prêtres</a>.</li><li>Tapez un nom, une paroisse, un lieu ou une fonction dans la barre de recherche.</li><li>Vous pouvez aussi trier la liste ou filtrer par statut (en ministère, émérite, décédé).</li></ol>
+        Vous cherchez plutôt une paroisse ? Allez dans <a href="#paroisses">Paroisses</a>. Pour une liste simple de tous les prêtres, ouvrez l'<a href="#annuaire">Annuaire du clergé</a>.</div></details>
+      <details class="faq"><summary><i data-i=book></i> Comment lire la fiche d'un prêtre ?</summary><div class="fa">
+        Cliquez sur la carte d'un prêtre : sa fiche s'ouvre avec sa photo, ses dates (naissance, ordination), son parcours de nominations et les témoignages. Le bouton <b>Retour</b> en haut de la page vous ramène où vous étiez.</div></details>
+      <details class="faq"><summary><i data-i=share></i> Comment partager une fiche ?</summary><div class="fa">
+        En haut de chaque fiche :<ul><li><b>WhatsApp</b> : envoie directement la fiche à un contact ou un groupe ;</li><li><b>Copier le lien</b> : pour le coller dans un message ou sur Facebook ;</li><li><b>QR code</b> : une image à scanner avec un téléphone ;</li><li><b>Imprimer</b> : imprime la fiche ou l'enregistre en PDF.</li></ul></div></details>
+      <details class="faq"><summary><i data-i=pen></i> J'ai une correction, une photo ou un témoignage</summary><div class="fa">
+        Merci ! Ouvrez la page <a href="#suggestions">Suggestions</a> (ou le bouton rouge en bas de l'écran), remplissez le petit formulaire et cliquez sur <b>Envoyer par e-mail</b>. Choisissez ensuite Gmail, Yahoo ou votre application de messagerie. Pour une photo, joignez-la à l'e-mail.</div></details>
+      <details class="faq"><summary><i data-i=install></i> Comment installer l'application sur mon téléphone ?</summary><div class="fa">
+        <ul><li><b>Android (Chrome)</b> : touchez <a href="#installer">Installer l'application</a>, ou le menu ⋮ de Chrome puis « Installer l'application ».</li><li><b>iPhone (Safari)</b> : touchez le bouton Partager, puis « Sur l'écran d'accueil ».</li><li><b>Ordinateur (Chrome ou Edge)</b> : cliquez sur l'icône d'installation à droite de la barre d'adresse.</li></ul>
+        L'icône « Archives Boma » apparaît alors avec vos autres applications.</div></details>
+      <details class="faq"><summary><i data-i=qr></i> À quoi sert l'affiche avec QR code ?</summary><div class="fa">
+        La page <a href="#affiche">Affiche avec QR code</a> prépare une affiche à imprimer pour l'église ou la paroisse. Les fidèles scannent le QR code avec leur téléphone et arrivent directement sur le site.</div></details>
+      <details class="faq"><summary><i data-i=heart></i> Comment faire un don ?</summary><div class="fa">
+        Ouvrez <a href="#don">Faire un don</a> : vous y trouverez les numéros Orange Money, M-Pesa et Airtel Money, ainsi que les comptes bancaires Equity BCDC. Le bouton <b>Copier</b> copie le numéro sans erreur.</div></details>
+      <details class="faq"><summary><i data-i=refresh></i> Le site ne montre pas les dernières nouveautés</summary><div class="fa">
+        <ul><li><b>Sur ordinateur</b> : appuyez sur <b>Ctrl + F5</b>.</li><li><b>Sur téléphone</b> : fermez complètement le navigateur ou l'application, puis rouvrez-la.</li></ul>
+        Après une mise à jour, les changements peuvent mettre 1 à 2 minutes à apparaître.</div></details>
+      <details class="faq"><summary><i data-i=key></i> Je suis responsable du site</summary><div class="fa">
+        Connectez-vous à l'espace administrateur avec votre mot de passe. Dans la barre d'administration, le bouton <b>Aide</b> explique comment ajouter un prêtre, importer un fichier Excel et publier.</div></details>
+      <div class="help-contact">
+        <b>Vous ne trouvez pas votre réponse ?</b><br>
+        Écrivez-nous : <a href="mailto:lien.prebo@gmail.com">lien.prebo@gmail.com</a> · <a href="mailto:prebo47@yahoo.fr">prebo47@yahoo.fr</a><br>
+        Téléphone : Orange 0844448110 · Vodacom 035775973 · Airtel 0972348569
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MENTIONS LÉGALES / CONDITIONS -->
 <div id="v-mentions" class="view hidden">
   <div class="wrap">
@@ -996,10 +1062,11 @@ footer.foot a{color:var(--gold-l)}
   <div class="lat">« In memoria aeterna erit iustus »</div>
   <div style="margin-top:4px"><i data-i=cross></i> Archives des Prêtres — Diocèse de Boma · by Ir Raby</div>
   <div style="margin-top:4px"><a href="#don"><i data-i=heart></i> Faire un don</a> · <a href="#suggestions"><i data-i=message></i> Suggestions</a> · <i data-i=mail></i> <a href="mailto:lien.prebo@gmail.com">lien.prebo@gmail.com</a> · <a href="mailto:prebo47@yahoo.fr">prebo47@yahoo.fr</a></div>
-  <div style="margin-top:6px;font-size:12.5px"><a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales et conditions</a> · <a href="#installer"><i data-i=install></i> Installer l'application</a></div>
+  <div style="margin-top:6px;font-size:12.5px"><a href="#aide"><i data-i=help></i> Aide</a> · <a href="#confidentialite">Confidentialité</a> · <a href="#mentions">Mentions légales et conditions</a> · <a href="#installer"><i data-i=install></i> Installer l'application</a></div>
   <div style="margin-top:6px;opacity:.8;font-size:12px"><a href="#admin"><i data-i=key></i> Espace administrateur</a></div>
 </footer>
 
+<a href="#aide" class="help-fab no-print" id="help-fab" title="Aide" aria-label="Aide"><i data-i=help></i></a>
 <a href="#suggestions" class="fab" id="fab" title="Faire une suggestion"><i data-i=message></i> <span>Suggestions</span></a>
 <div id="info-notice" class="info-notice hidden" role="note">
   <span><i data-i=shield></i> Ce site n'utilise <b>aucun cookie publicitaire ni de pistage</b>. <a href="#confidentialite">En savoir plus</a></span>
@@ -1226,6 +1293,7 @@ footer.foot a{color:var(--gold-l)}
     "a-propos":["À propos", "Le projet des Archives des Prêtres du diocèse de Boma."],
     don:["Faire un don", "Soutenez les Archives des Prêtres du diocèse de Boma par Mobile Money ou virement."],
     suggestions:["Suggestions", "Proposez une information, une correction ou un témoignage sur un prêtre du diocèse de Boma."],
+    aide:["Aide", "Comment utiliser le site des Archives des Prêtres du diocèse de Boma : rechercher, partager, installer, contribuer."],
     confidentialite:["Politique de confidentialité", "Comment le site des Archives des Prêtres de Boma traite les informations."],
     mentions:["Mentions légales et conditions", "Éditeur, hébergement et conditions d'utilisation du site."],
     affiche:["Affiche avec QR code", "Affiche à imprimer pour faire connaître les Archives des Prêtres du diocèse de Boma."]
@@ -2923,7 +2991,7 @@ self.addEventListener("fetch", e => {
       await ghPut(gh, "og-image.jpg", OG_IMG, "Image d'aperçu pour les réseaux sociaux", true);
       await ghPut(gh, "404.html", PAGE404, "Page 404 : redirection vers l'accueil");
       await ghPut(gh, "sw.js", SW, "Application installable : fonctionnement hors ligne");
-   toast(" Le site peut maintenant s'installer comme une application (actif dans 1 à 2 minutes).");
+   toast("Le site peut maintenant s'installer comme une application (actif dans 1 à 2 minutes).");
     }catch(_){}
   }
   let deferredPrompt = null;
@@ -2938,7 +3006,7 @@ self.addEventListener("fetch", e => {
   function showBanner(){ if(!bannerAllowed()) return; setTimeout(()=>{ if(!bannerAllowed()) return; $("#install-banner").classList.remove("hidden"); document.body.classList.add("has-banner"); }, 4000); }
   function hideBanner(later){ $("#install-banner").classList.add("hidden"); document.body.classList.remove("has-banner"); if(later){ try{ localStorage.setItem(IB_KEY, String(Date.now())); }catch(_){} } }
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; showBanner(); });
- window.addEventListener("appinstalled", () => { hideBanner(false); deferredPrompt = null; toast(" Application installée ! Retrouvez « Archives Boma » sur votre écran d'accueil."); });
+ window.addEventListener("appinstalled", () => { hideBanner(false); deferredPrompt = null; toast("Application installée ! Retrouvez « Archives Boma » sur votre écran d'accueil."); });
   // iPhone / iPad : pas d'installation automatique possible, la bannière ouvre les explications
   if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandalone()) window.addEventListener("load", showBanner);
   async function installApp(){
@@ -3164,16 +3232,16 @@ self.addEventListener("fetch", e => {
     $("#menu").classList.remove("open"); $("#more").classList.remove("open");
     let view = h;
     if(h.startsWith("pretre-")){ view = "fiche"; state.ficheId = h.slice(7); }
-    else { if(!["accueil","pretres","paroisses","eveques","memoriam","galerie","histoire","a-propos","don","suggestions","confidentialite","mentions","affiche","annuaire","nominations","documents","vocations"].includes(h)) view = "accueil"; state.from = view; }
+    else { if(!["accueil","pretres","paroisses","eveques","memoriam","galerie","histoire","a-propos","don","suggestions","aide","confidentialite","mentions","affiche","annuaire","nominations","documents","vocations"].includes(h)) view = "accueil"; state.from = view; }
     state.view = view;
-    $("#fab").classList.toggle("hidden", view==="suggestions");
+    $("#fab").classList.toggle("hidden", view==="suggestions"); $("#help-fab").classList.toggle("hidden", view==="aide");
     $$(".view").forEach(e=>e.classList.add("hidden"));
     setMeta(view);
     $("#backbar").classList.toggle("hidden", view==="accueil");
     $("#crumb").textContent = view==="fiche" ? (()=>{ const p=list().find(x=>x.id===state.ficheId); return p?fullName(p):""; })() : ((PAGE_META[view]||[])[0]||"");
     const vEl = $("#v-"+view); vEl.classList.remove("hidden"); vEl.classList.remove("v-enter"); void vEl.offsetWidth; vEl.classList.add("v-enter");
     $$("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===(view==="fiche"?"pretres":view)));
-    $("#more-btn").classList.toggle("on", ["affiche","annuaire","nominations","documents","vocations","histoire","a-propos","suggestions","confidentialite","mentions"].includes(view));
+    $("#more-btn").classList.toggle("on", ["affiche","annuaire","nominations","documents","vocations","histoire","a-propos","suggestions","aide","confidentialite","mentions"].includes(view));
     if(view==="fiche") renderFiche(state.ficheId);
     if(view==="paroisses" && state.parSearch){ $("#q-par").value = state.parSearch; state.parSearch = ""; renderParoisses(list().filter(p=>p.statut!=="seminariste")); }
     window.scrollTo(0,0);
