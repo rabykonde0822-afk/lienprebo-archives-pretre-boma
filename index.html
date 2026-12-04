@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s+1TsIfmFW0RNO7u6WlJpqWZTtz5dRlnFC1SZL63/iM=' 'sha256-C1eWNeZqC/bkwAAn0+wkJm3FqLn4pbv/IOgu6uMbsKA=' 'sha256-vR44f91dVxV3V/6fmPVMhdOngLf1HEsBYs2WzoK5YOw=' https://unpkg.com/leaflet@1.9.4/ https://gc.zgo.at/count.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.goatcounter.com; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s+1TsIfmFW0RNO7u6WlJpqWZTtz5dRlnFC1SZL63/iM=' 'sha256-C1eWNeZqC/bkwAAn0+wkJm3FqLn4pbv/IOgu6uMbsKA=' 'sha256-T22ttpI4XdtWRMy1Bi5yL3nyQPNoljvJZERPMKXdGNo=' https://unpkg.com/leaflet@1.9.4/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.goatcounter.com; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archives des Prêtres — Diocèse de Boma</title>
@@ -3227,9 +3227,8 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
     showVisits();
     const code = state.site.goatcounter; if(!code || gcLoaded || state.admin) return;
     if(!/^[a-z0-9-]{2,40}$/.test(code)) return;
-    gcLoaded = true; window.goatcounter = {no_onload:true};
-    const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
-    sc.dataset.goatcounter = `https://${code}.goatcounter.com/count`; sc.onload = () => countVisit(); document.head.appendChild(sc);
+    // Sécurité : aucun script extérieur n'est chargé ; la visite est envoyée par une simple image invisible.
+    gcLoaded = true; countVisit();
   }
   let visitsShown = false;
   async function showVisits(){
@@ -3244,10 +3243,14 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
   }
   let lastCounted = "";
   function countVisit(){
-    if(state.admin || !window.goatcounter || !window.goatcounter.count) return;
+    const code = state.site.goatcounter;
+    if(state.admin || !gcLoaded || !code || !/^[a-z0-9-]{2,40}$/.test(code) || navigator.webdriver) return;
     const path = "/" + (state.view==="fiche" ? "pretre" : (state.view||"accueil"));
     const key = path + (state.view==="fiche" ? state.ficheId : ""); if(key===lastCounted) return; lastCounted = key;
-    try{ window.goatcounter.count({path, title: document.title}); }catch(_){}
+    try{
+      const q = new URLSearchParams({p:path, t:document.title, r:document.referrer||"", s:[screen.width, screen.height, window.devicePixelRatio||1].join(","), rnd:Math.random().toString(36).slice(2)});
+      const img = new Image(); img.src = `https://${code}.goatcounter.com/count?${q}`;
+    }catch(_){}
   }
   function gcForm(){
     const code = state.siteDraft.goatcounter || "";
@@ -4141,6 +4144,25 @@ Amen.`}
     if(!r.ok) throw ghErr(r.status);
     const t = await r.text(); try{ return JSON.parse(t); }catch(_){ return null; }
   }
+  /* ---------- journal des activités (surveillance) ---------- */
+  async function journal(){
+    modal(`<header><h2><i data-i=shield></i> Journal des activités</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header><div class="body" id="jr"><p class="muted">Chargement…</p></div>`, 760);
+    const gh = await getToken();
+    if(!gh){ $("#jr").innerHTML = `<p>Connectez d'abord GitHub pour voir le journal.</p>`; return; }
+    try{
+      const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/commits?per_page=40`, {headers:ghHeaders(gh.token), cache:"no-store"});
+      if(!r.ok) throw ghErr(r.status);
+      const list = await r.json();
+      const sens = /mot de passe|administrateur|connexion github|déconnexion github|admin\.json/i;
+      const rows = list.map(c=>{
+        const m = String(c.commit && c.commit.message || "").split("\n")[0], d = c.commit && (c.commit.author||{}).date || "";
+        const viaSite = / — (par )?[^—]+$/.test(m), alert = sens.test(m) || (c.files||[]).some(f=>f.filename==="admin.json");
+        return `<tr style="${alert?"background:#fff3e0":""}"><td style="white-space:nowrap">${esc(d.slice(0,10))} ${esc(d.slice(11,16))}</td><td>${alert?'<b style="color:#b45309">Sécurité</b> · ':""}${esc(m)}</td><td class="muted">${viaSite?"via le site":"via GitHub"}</td></tr>`;
+      }).join("");
+      $("#jr").innerHTML = `<p style="margin-top:0">Les 40 dernières modifications du site. Les lignes <b style="color:#b45309">Sécurité</b> concernent les mots de passe, les administrateurs ou la clé GitHub : si vous ne reconnaissez pas l'une d'elles, changez votre mot de passe et créez une nouvelle clé GitHub.</p>
+        <div style="overflow-x:auto"><table class="atab" style="width:100%;font-size:13.5px;border-collapse:collapse">${rows}</table></div>`;
+    }catch(x){ $("#jr").innerHTML = `<p style="color:#9b1c1c">${esc(x.message || "Journal indisponible.")}</p>`; }
+  }
   function ghForm(){
     const c = ghCfg() || GH_DEFAULT;
     modal(`<form id="ghform">
@@ -4203,6 +4225,7 @@ Amen.`}
       <button class="btn sm" data-gc><i data-i=chart></i> Visites</button>
       <button class="btn sm" data-waform><i data-i=bell></i> WhatsApp</button>
       <button class="btn sm" data-howto><i data-i=help></i> Aide</button>
+      <button class="btn sm" data-journal><i data-i=shield></i> Journal</button>
       <button class="btn sm" data-pwchange><i data-i=key></i> Mot de passe</button>
       ${state.uid?"":'<button class="btn sm" data-admins><i data-i=users></i> Administrateurs</button>'}
       <button class="btn sm ghost" data-logout>Quitter</button>
@@ -4304,7 +4327,7 @@ Amen.`}
   function field([k,lab,type="text",opts,full],p){
     const v = p[k]??"";
     if(type==="select") return `<div class="${full?"full":""}"><label class="fl" for="f_${k}">${lab}</label><select id="f_${k}" name="${k}">${opts.map(o=>`<option value="${esc(o)}" ${o===v?"selected":""}>${esc(({...STATUTS, non:"Non", oui:"Oui"})[o]||o)}</option>`).join("")}</select></div>`;
-    return `<div class="${full?"full":""}"><label class="fl" for="f_${k}">${lab}</label><input id="f_${k}" name="${k}" type="${type}" value="${esc(v)}"></div>`;
+    return `<div class="${full?"full":""}"><label class="fl" for="f_${k}">${lab}</label><input id="f_${k}" name="${k}" type="${type}" maxlength="300" value="${esc(v)}"></div>`;
   }
   const prow = (x={}) => `<div class="prow"><input class="pd" placeholder="Début" inputmode="numeric" value="${esc(x.debut||"")}"><input class="pfin" placeholder="Fin" inputmode="numeric" value="${esc(x.fin||"")}"><input class="pf" placeholder="Fonction (curé, vicaire, recteur…)" value="${esc(x.fonction||"")}"><input class="pl" placeholder="Paroisse / lieu" value="${esc(x.lieu||"")}"><button type="button" class="x" data-rmrow>✕</button></div>`;
   function openForm(p){
@@ -4323,11 +4346,11 @@ Amen.`}
           <button type="button" class="btn sm" data-addrow><i data-i=plus></i> Ajouter une affectation</button>
         </fieldset>
         <div class="fgrid" style="margin-top:16px">
-          <div class="full"><label class="fl" for="f_bio">Biographie</label><textarea id="f_bio" name="biographie">${esc(p.biographie||"")}</textarea></div>
-          <div class="full"><label class="fl" for="f_tem">Témoignages & souvenirs</label><textarea id="f_tem" name="temoignages">${esc(p.temoignages||"")}</textarea></div>
-          <div class="full"><label class="fl" for="f_condo">Messages de condoléances publiés (prêtres défunts) — un message par paragraphe, 1re ligne = nom de la personne</label><textarea id="f_condo" name="condoleances" style="min-height:70px" placeholder="Marie Nsimba (Matadi)&#10;Merci pour tout ce que vous avez fait pour notre paroisse.">${esc(p.condoleances||"")}</textarea></div>
-          <div class="full"><label class="fl" for="f_vid">Vidéos et audios (liens YouTube, Facebook… un lien par ligne)</label><textarea id="f_vid" name="videos" style="min-height:60px" placeholder="https://www.youtube.com/watch?v=…">${esc(p.videos||"")}</textarea></div>
-          <div class="full"><label class="fl" for="f_src">Sources (registres, archives, entretiens…)</label><textarea id="f_src" name="sources" style="min-height:70px">${esc(p.sources||"")}</textarea></div>
+          <div class="full"><label class="fl" for="f_bio">Biographie</label><textarea id="f_bio" name="biographie" maxlength="30000">${esc(p.biographie||"")}</textarea></div>
+          <div class="full"><label class="fl" for="f_tem">Témoignages & souvenirs</label><textarea id="f_tem" name="temoignages" maxlength="30000">${esc(p.temoignages||"")}</textarea></div>
+          <div class="full"><label class="fl" for="f_condo">Messages de condoléances publiés (prêtres défunts) — un message par paragraphe, 1re ligne = nom de la personne</label><textarea id="f_condo" name="condoleances" maxlength="30000" style="min-height:70px" placeholder="Marie Nsimba (Matadi)&#10;Merci pour tout ce que vous avez fait pour notre paroisse.">${esc(p.condoleances||"")}</textarea></div>
+          <div class="full"><label class="fl" for="f_vid">Vidéos et audios (liens YouTube, Facebook… un lien par ligne)</label><textarea id="f_vid" name="videos" maxlength="3000" style="min-height:60px" placeholder="https://www.youtube.com/watch?v=…">${esc(p.videos||"")}</textarea></div>
+          <div class="full"><label class="fl" for="f_src">Sources (registres, archives, entretiens…)</label><textarea id="f_src" name="sources" maxlength="5000" style="min-height:70px">${esc(p.sources||"")}</textarea></div>
         </div>
       </div>
       <footer><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">Enregistrer</button></footer>
@@ -4349,7 +4372,7 @@ Amen.`}
   async function submit(e){
     e.preventDefault();
     const p = state.editing;
-    for(const [k,v] of new FormData(e.target).entries()) if(typeof v==="string") p[k]=v.trim();
+    for(const [k,v] of new FormData(e.target).entries()) if(typeof v==="string" && /^[a-zA-Z]{2,30}$/.test(k)) p[k]=v.trim().slice(0, 30000);
     p.parcours = $$("#prows .prow").map(r=>({debut:r.querySelector(".pd").value.trim(), fin:r.querySelector(".pfin").value.trim(), fonction:r.querySelector(".pf").value.trim(), lieu:r.querySelector(".pl").value.trim()})).filter(x=>x.debut||x.fin||x.fonction||x.lieu);
     if(!p.nom){ toast("Le nom est obligatoire."); $("#f_nom").focus(); return; }
     p.misAJour = new Date().toISOString(); p.majPar = userName();
@@ -4404,6 +4427,7 @@ Amen.`}
     else if(t.dataset.speak){ speakFiche(t); }
     else if(t.hasAttribute("data-sharesite")) shareSite();
     else if(t.hasAttribute("data-waform")) waForm();
+    else if(t.hasAttribute("data-journal")) journal();
     else if(t.dataset.georepos!==undefined) geoForm(t.dataset.georepos, "repos");
     else if(t.hasAttribute("data-offline")) saveOffline(t);
     else if(t.dataset.rmfrise){ const id=t.dataset.rmfrise; if(!state.meta.friseDeleted) state.meta.friseDeleted=[]; if(!state.meta.friseDeleted.includes(id)) state.meta.friseDeleted.push(id); await saveMeta(); state.siteDraft.frise = (state.siteDraft.frise||[]).filter(x=>x.id!==id); await saveSiteDraft(); renderAll(); toast("Événement retiré (brouillon). Pensez à publier."); }
