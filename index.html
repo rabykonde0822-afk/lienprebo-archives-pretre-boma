@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s+1TsIfmFW0RNO7u6WlJpqWZTtz5dRlnFC1SZL63/iM=' 'sha256-C1eWNeZqC/bkwAAn0+wkJm3FqLn4pbv/IOgu6uMbsKA=' 'sha256-vR44f91dVxV3V/6fmPVMhdOngLf1HEsBYs2WzoK5YOw=' https://unpkg.com/leaflet@1.9.4/ https://gc.zgo.at/count.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://*.goatcounter.com; frame-src https://www.youtube-nocookie.com; media-src 'self' https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archives des Prêtres — Diocèse de Boma</title>
 <meta name="description" content="Archives des prêtres du diocèse de Boma : vie, ordination et parcours pastoral de ceux qui ont servi et servent l'Église de Boma.">
@@ -1342,7 +1344,7 @@ footer.foot a{color:var(--gold-l)}
   <button class="btn sm gold" data-noticeok>J'ai compris</button>
 </div>
 <div id="install-banner" class="install-banner hidden" role="dialog" aria-label="Installer l'application">
-  <img src="icons/icon-192.png" alt="" onerror="this.src='favicon.png'">
+  <img src="icons/icon-192.png" alt="" id="ib-icon">
   <div class="ib-txt"><b>Installer l'application</b><span>Archives Boma sur votre écran d'accueil, même sans internet.</span></div>
   <button class="btn gold" data-installnow><i data-i=install></i> Installer</button>
   <button class="ib-x" data-installclose aria-label="Fermer">✕</button>
@@ -1357,6 +1359,18 @@ footer.foot a{color:var(--gold-l)}
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // Sécurité : n'accepte que les liens http(s), les chemins du site et les images intégrées.
+  // Bloque javascript:, vbscript:, data:text/html… (y compris déguisés avec des espaces ou tabulations).
+  const safeUrl = u => {
+    const s = String(u ?? "").replace(/[\u0000-\u0020\u007f-\u009f\u200b-\u200f\u2028\u2029\ufeff]/g, "");
+    if(!s) return "";
+    if(/^https?:\/\//i.test(s)) return s;
+    if(/^\/\//.test(s)) return "https:" + s;
+    if(/^data:image\/(png|jpe?g|webp|gif|avif);base64,[a-z0-9+\/=]+$/i.test(s)) return s;
+    if(/^blob:https?:/i.test(s)) return s;
+    if(/^[a-z][a-z0-9+.\-]*:/i.test(s) || /^&|%(0|1|7f)/i.test(s)) return "";
+    return s;
+  };
   const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   const list = () => state.admin && state.draft ? state.draft : state.published;
   const site = () => state.admin && state.siteDraft ? state.siteDraft : state.site;
@@ -1371,7 +1385,7 @@ footer.foot a{color:var(--gold-l)}
   const year = d => (d && /^\d{4}/.test(d)) ? +d.slice(0,4) : null;
   function initials(p){ const n=(p.nom||"").trim(), pr=(p.prenom||"").trim(); return ((pr[0]||"")+(n[0]||"")).toUpperCase() || "✝"; }
   const fullName = p => [p.titre, p.prenom, p.nom].filter(Boolean).join(" ");
-  const avatar = p => `<div class="avatar">${p.photo?`<img src="${esc(p.photo)}" alt="Photo de ${esc(fullName(p))}" loading="lazy" decoding="async">`:`<span aria-hidden="true">${esc(initials(p))}</span>`}</div>`;
+  const avatar = p => `<div class="avatar">${safeUrl(p.photo)?`<img src="${esc(safeUrl(p.photo))}" alt="Photo de ${esc(fullName(p))}" loading="lazy" decoding="async">`:`<span aria-hidden="true">${esc(initials(p))}</span>`}</div>`;
   function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.remove("hidden"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add("hidden"),3000); }
   const newId = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
@@ -2903,7 +2917,10 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
       const ln = dv.getUint16(f.lho+26,true), lx = dv.getUint16(f.lho+28,true), start = f.lho + 30 + ln + lx, data = u8.subarray(start, start + f.csize);
       if(f.method === 0) return td.decode(data);
       if(!("DecompressionStream" in window)) throw new Error("Votre navigateur est trop ancien pour lire ce fichier. Utilisez Chrome à jour ou enregistrez le fichier en CSV.");
-      const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+      const rd = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts = []; let tot = 0;
+      for(;;){ const {done, value} = await rd.read(); if(done) break; tot += value.length;
+        if(tot > 60*1024*1024){ try{ await rd.cancel(); }catch(_){} throw new Error("Fichier trop volumineux ou endommagé."); } parts.push(value); }
+      const out = new Uint8Array(tot); let o = 0; for(const p of parts){ out.set(p, o); o += p.length; }
       return td.decode(out);
     }};
   }
@@ -3025,6 +3042,7 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
   let importCache = null;
   async function onImportFile(e){
     const f = e.target.files[0], box = $("#imp-prev"); if(!f) return;
+    if(f.size > 15*1024*1024){ box.innerHTML = `<p style="color:#9b1c1c">Fichier trop lourd (15 Mo maximum).</p>`; return; }
     box.innerHTML = `<p class="muted">Lecture du fichier…</p>`; $("#imp-go").classList.add("hidden");
     try{
       const rows = /\.csv$/i.test(f.name) ? readCsv(await f.text()) : await readXlsx(await f.arrayBuffer());
@@ -3106,7 +3124,7 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
       : !arr.length ? `<div class="empty"><h3>Aucun résultat</h3></div>`
       : arr.map(d=>{ const p = all.find(x=>x.id===d.pretreId); const isPdf = /\.pdf$/i.test(d.src);
           return `<div class="doc"><span class="ic3">${isPdf?"<i data-i=file></i>":/\.(jpe?g|png|webp)$/i.test(d.src)?"<i data-i=image></i>":"<i data-i=clip></i>"}</span><div>
-            <a class="tt" href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.titre)}</a>
+            <a class="tt" href="${esc(safeUrl(d.src))}" target="_blank" rel="noopener">${esc(d.titre)}</a>
             <div class="mt">${[d.categorie?`<span class="cat">${esc(d.categorie)}</span>`:"", d.date?esc(fmtDate(d.date)):"", p?`<a href="#pretre-${esc(p.id)}">${esc(fullName(p))}</a>`:""].filter(Boolean).join(" · ")}</div></div>
             ${state.admin?`<button class="btn sm danger rm" data-rmdoc="${esc(d.id)}">Retirer</button>`:""}</div>`; }).join("");
   }
@@ -3148,8 +3166,8 @@ return {QRCode:M['index'], L:M['QRErrorCorrectLevel']};})();
     if(window.L && window.L.map) return Promise.resolve(window.L);
     if(leafletP) return leafletP;
     leafletP = new Promise((res, rej)=>{
-      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(l);
-      const sc = document.createElement("script"); sc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; l.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; l.crossOrigin = "anonymous"; document.head.appendChild(l);
+      const sc = document.createElement("script"); sc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; sc.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; sc.crossOrigin = "anonymous";
       sc.onload = () => res(window.L); sc.onerror = () => { leafletP = null; rej(new Error("Carte indisponible (pas de connexion ?)")); }; document.head.appendChild(sc);
     });
     return leafletP;
@@ -3319,6 +3337,7 @@ self.addEventListener("fetch", e => {
   if("serviceWorker" in navigator && location.protocol==="https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 
+  { const ic = $("#ib-icon"); if(ic) ic.addEventListener("error", ()=>{ ic.src = "favicon.png"; }, {once:true}); }
   /* ---------- mode sombre ---------- */
   function setTheme(t){
     if(t==="dark") document.documentElement.setAttribute("data-theme","dark"); else document.documentElement.removeAttribute("data-theme");
@@ -3446,7 +3465,7 @@ Amen.`}
     const emb = links.filter(yt), other = links.filter(u=>!yt(u));
     const label = u => /facebook|fb\.watch/i.test(u) ? "Voir sur Facebook" : /soundcloud|\.mp3|audio/i.test(u) ? "Écouter l'audio" : "Voir la vidéo";
     return `<section><h3>Vidéos & audios</h3>${emb.length?`<div class="videos">${emb.map(u=>`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt(u)}" title="Vidéo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`).join("")}</div>`:""}
-      ${other.length?`<div class="vlinks">${other.map(u=>`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener"><i data-i=video></i> ${label(u)}</a>`).join("")}</div>`:""}</section>`;
+      ${other.length?`<div class="vlinks">${other.map(u=>`<a class="btn sm" href="${esc(safeUrl(u))}" target="_blank" rel="noopener"><i data-i=video></i> ${label(u)}</a>`).join("")}</div>`:""}</section>`;
   }
 
 
@@ -3731,7 +3750,7 @@ Amen.`}
   function renderGalerie(){
     const g = (site().galerie||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
     $("#gal").innerHTML = g.length ? g.map(it=>`<figure class="ph" data-zoom="${esc(it.id)}">
-        <img src="${esc(state.previews[it.id]||it.src)}" alt="${esc(it.legende||"Photo")}" loading="lazy">
+        <img src="${esc(safeUrl(state.previews[it.id]||it.src))}" alt="${esc(it.legende||"Photo")}" loading="lazy">
         ${it.legende||it.date?`<figcaption>${esc(it.legende||"")}${it.date?`<div class="dt">${esc(fmtDate(it.date))}</div>`:""}</figcaption>`:""}
         ${state.admin?`<button class="rm" data-rmphotog="${esc(it.id)}">Retirer</button>`:""}</figure>`).join("")
       : `<div class="empty"><h3>La galerie est en préparation</h3><p>Les photos de la vie du diocèse seront bientôt publiées.</p></div>`;
@@ -3761,6 +3780,7 @@ Amen.`}
     e.preventDefault();
     const f = $("#g_file").files[0], err = $("#g-err"), btn = e.target.querySelector("[type=submit]");
     if(!f){ err.textContent = "Choisissez une photo."; return; }
+    if(f.size > 30*1024*1024 || !/^image\//.test(f.type||"image/")){ err.textContent = "Choisissez une image de moins de 30 Mo."; return; }
     btn.disabled = true; err.style.color = ""; err.textContent = "Préparation de la photo…";
     try{
       const gh = await getToken(); if(!gh) throw new Error("Reconnectez-vous à l'espace administrateur.");
@@ -3776,7 +3796,7 @@ Amen.`}
   function zoom(id){
     const it = (site().galerie||[]).find(x=>x.id===id); if(!it) return;
     modal(`<header><h2 style="font-size:22px">${esc(it.legende||"Photo")}</h2><button class="btn ghost" data-close style="margin-left:auto">✕</button></header>
-      <div class="body lightbox"><img src="${esc(state.previews[it.id]||it.src)}" alt="${esc(it.legende||"")}">${it.date?`<p class="muted" style="text-align:center;margin:10px 0 0">${esc(fmtDate(it.date))}</p>`:""}</div>`, 980);
+      <div class="body lightbox"><img src="${esc(safeUrl(state.previews[it.id]||it.src))}" alt="${esc(it.legende||"")}">${it.date?`<p class="muted" style="text-align:center;margin:10px 0 0">${esc(fmtDate(it.date))}</p>`:""}</div>`, 980);
   }
 
   /* ---------- histoire ---------- */
@@ -3849,7 +3869,7 @@ Amen.`}
             ${p.statut==="decede"?condoHTML(p):""}
             ${p.sources?`<section><h3>Sources</h3><div class="bio muted">${esc(p.sources)}</div></section>`:""}
             ${state.admin&&p.majPar?`<p class="who"><i data-i=pen></i> Dernière modification : <b>${esc(p.majPar)}</b>${p.misAJour?`, le ${esc(fmtDate(p.misAJour.slice(0,10)))}`:""}</p>`:""}
-            ${(()=>{ const ds = (site().documents||[]).filter(d=>d.pretreId===p.id); return ds.length?`<section><h3>Documents</h3><div class="fiche-docs">${ds.map(d=>`<a href="${esc(d.src)}" target="_blank" rel="noopener"><i data-i=file></i> ${esc(d.titre)}${d.date?` <span class="muted">(${esc(fmtDate(d.date))})</span>`:""}</a>`).join("")}</div></section>`:""; })()}
+            ${(()=>{ const ds = (site().documents||[]).filter(d=>d.pretreId===p.id); return ds.length?`<section><h3>Documents</h3><div class="fiche-docs">${ds.map(d=>`<a href="${esc(safeUrl(d.src))}" target="_blank" rel="noopener"><i data-i=file></i> ${esc(d.titre)}${d.date?` <span class="muted">(${esc(fmtDate(d.date))})</span>`:""}</a>`).join("")}</div></section>`:""; })()}
           </div>
         </div>
       </article>`;
@@ -3911,6 +3931,7 @@ Amen.`}
   const userName = () => state.uname || PRINCIPAL;
   let fails = 0, lockUntil = 0;
   function loginForm(){
+    if(window.top !== window.self && /github\.io$|\.org$|\.com$|\.cd$/.test(location.hostname) && !/claude|anthropic/.test(location.hostname)){ toast("Pour votre sécurité, ouvrez le site directement (pas dans une autre page) pour vous connecter."); return; }
     modal(`<form id="login">
       <header><h2><i data-i=key></i> Espace administrateur</h2><button type="button" class="btn ghost" data-close style="margin-left:auto">✕</button></header>
       <div class="body">
@@ -4247,6 +4268,7 @@ Amen.`}
       <footer><button class="btn primary" data-close>Compris</button></footer>`, 560);
   }
   function importFile(file){
+    if(file.size > 15*1024*1024){ toast("Fichier trop lourd (15 Mo maximum)."); return; }
     const r = new FileReader();
     r.onload = async () => {
       let d; try{ d = JSON.parse(r.result); }catch(_){ toast("Fichier illisible."); return; }
@@ -4314,6 +4336,7 @@ Amen.`}
   }
   function onPhoto(e){
     const f = e.target.files[0]; if(!f) return;
+    if(f.size > 30*1024*1024 || !/^image\//.test(f.type||"image/")){ toast("Choisissez une image de moins de 30 Mo."); e.target.value = ""; return; }
     const img = new Image(), url = URL.createObjectURL(f);
     img.onload = () => {
       const S=240, c=document.createElement("canvas"); c.width=S; c.height=S;
